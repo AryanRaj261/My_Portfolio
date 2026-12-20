@@ -17,6 +17,6 @@ This folder contains the project’s working documentation.
 | [api.md](api.md) | Current API status and future requirements. |
 | [auth.md](auth.md) | Current authentication boundary. |
 | [mcp.md](mcp.md) | Tooling/integration boundary. |
-| [integrattion.md](integrattion.md) | Third-party integration inventory. |
+| [integration.md](integration.md) | Third-party integration inventory. |
 | [agents.md](agents.md) | Contribution guidance for coding agents. |
 | [plan.md](plan.md) | Near-term portfolio plan. |

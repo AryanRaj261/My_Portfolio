@@ -14,7 +14,7 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-To enable the authentication backend, copy `.env.example` to `.env.local`, configure the browser-safe Supabase values, and follow [auth.md](./auth.md). Do not add service-role keys to the frontend.
+Authentication is currently disconnected from the portfolio navigation. Its retained implementation and configuration are described in [auth.md](./auth.md); credentials alone will not expose a sign-in interface. Do not add service-role keys to the frontend.
 
 ## Production preview
 

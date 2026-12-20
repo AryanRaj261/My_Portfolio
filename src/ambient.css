@@ -1,0 +1,77 @@
+/* Carry the avatar's soft atmospheric palette through the portfolio. */
+:root {
+  --ambient-dark: #101719;
+  --ambient-surface: #202b2c;
+  --ambient-text: #f1f5f1;
+  --ambient-muted: #c1ceca;
+  --ambient-accent: #c4ded0;
+  --ambient-line: rgba(224, 241, 232, .2);
+}
+.portfolio { background: var(--ambient-dark); color: var(--ambient-text); }
+.section { isolation: isolate; overflow: hidden; }
+.about, .work, .build-record, .experience, .contact {
+  color: var(--ambient-text);
+  background: radial-gradient(ellipse at 85% 25%, rgba(137, 177, 162, .16), transparent 44%), #141d1e;
+}
+.work, .experience { background: radial-gradient(ellipse at 10% 65%, rgba(140, 179, 166, .13), transparent 45%), #101819; }
+.build-record { background: radial-gradient(ellipse at 90% 12%, rgba(167, 198, 181, .13), transparent 48%), #1a2425; }
+.contact { background: radial-gradient(ellipse at 80% 85%, rgba(147, 188, 172, .18), transparent 48%), #101719; }
+.section h2, .about h2, .build-record h2, .experience h2, .contact h2 { color: var(--ambient-text); }
+.section h2 em, .build-record__heading h2 em, .section .eyebrow, .section .eyebrow--dark { color: var(--ambient-accent); }
+.about-copy p, .build-record__heading p, .experience-heading > div:last-child p, .contact-copy > p { color: var(--ambient-muted); }
+.line-link, .build-record .line-link, .contact-link { color: var(--ambient-text); border-color: var(--ambient-line); }
+.line-link:hover, .contact-link:hover { color: var(--ambient-accent); }
+.skill-strip, .craft-grid, .craft-grid > div + div article, .contact footer { border-color: var(--ambient-line); }
+.skill-strip { color: var(--ambient-text); }
+.skill-strip span::before, .craft-grid small { color: var(--ambient-accent); }
+.project-stage { background: var(--ambient-surface); border-color: var(--ambient-line); box-shadow: 0 28px 70px rgba(0, 0, 0, .25); }
+.project-stage:hover { border-color: rgba(196, 222, 208, .5); box-shadow: 0 30px 70px rgba(0, 0, 0, .3), 0 0 45px rgba(163, 205, 186, .08); }
+.project-content { background: linear-gradient(145deg, #263333, #1b2526); }
+.project-content h2, .craft-grid h3, .craft-grid strong, .build-record__grid h3 { color: var(--ambient-text); }
+.project-content > p, .project-index, .case-study dt, .case-study__outcomes li::before { color: var(--ambient-accent); }
+.case-study dd, .case-study__outcomes, .craft-grid p, .build-record__grid li, .contact-copy > div a { color: #d0ddd7; }
+.project-content .project-availability { color: var(--ambient-muted) !important; }
+.project-rule { background: var(--ambient-line); }
+.project-image__wash { background: linear-gradient(0deg, rgba(10, 20, 20, .45), transparent 50%); }
+.project-arrows button { color: #14201d; background: #e5f0e9; border-color: var(--ambient-line); }
+.project-arrows button:hover { color: #14201d; background: #c4ded0; }
+.project-tabs--plates button, .build-record__grid article {
+  color: var(--ambient-text);
+  border-color: var(--ambient-line);
+  background: linear-gradient(145deg, rgba(191, 219, 204, .12), rgba(158, 193, 177, .04)), #1b2727;
+}
+.project-tabs--plates button.active, .project-tabs--plates button:hover { color: #fff; border-color: rgba(196, 222, 208, .7); }
+.project-tabs__plate, .project-tabs--plates button.active .project-tabs__plate { color: #d2e8dc; background: #344b43; border-color: var(--ambient-line); }
+.project-tabs__copy small, .project-tabs__arrow, .project-tabs--plates button.active .project-tabs__arrow, .project-tabs--plates button:hover .project-tabs__arrow { color: var(--ambient-muted); }
+.project-tabs__active { background: radial-gradient(circle at 12% 50%, rgba(166, 210, 188, .18), transparent 55%); }
+.build-record__grid article > p { color: var(--ambient-muted); }
+.build-record__stack li, .credential-row span { color: #d9e8df; border-color: var(--ambient-line); }
+.contact footer { color: var(--ambient-muted); }
+.portfolio-chat__launcher { background: #344b43; border-color: #93b7a5; }
+.portfolio-chat__launcher::before { background: #283b35; }
+.portfolio-chat__launcher-glow { background: #c4ded066; }
+.portfolio-chat__panel { background: #1d2c29; border-color: var(--ambient-line); }
+.portfolio-chat__header { background: #273b35; }
+.portfolio-chat__header p, .portfolio-chat__message a { color: #c4ded0; }
+.portfolio-chat__form button { color: #14201d; background: #e5f0e9; }
+
+html[data-theme="light"] .portfolio { background: #edf3ef; color: #1d2d28; }
+html[data-theme="light"] .about, html[data-theme="light"] .work, html[data-theme="light"] .build-record, html[data-theme="light"] .experience, html[data-theme="light"] .contact {
+  color: #1d2d28; background: radial-gradient(ellipse at 85% 20%, rgba(153, 194, 174, .24), transparent 45%), #edf3ef;
+}
+html[data-theme="light"] .work, html[data-theme="light"] .experience { background: radial-gradient(ellipse at 10% 70%, rgba(150, 190, 170, .25), transparent 48%), #e1ebe4; }
+html[data-theme="light"] .about h2, html[data-theme="light"] .build-record h2, html[data-theme="light"] .experience h2, html[data-theme="light"] .contact h2, html[data-theme="light"] .project-content h2 { color: #1d2d28; }
+html[data-theme="light"] .section h2 em, html[data-theme="light"] .section .eyebrow, html[data-theme="light"] .skill-strip span::before, html[data-theme="light"] .craft-grid small, html[data-theme="light"] .case-study dt { color: #406a58; }
+html[data-theme="light"] .about-copy p, html[data-theme="light"] .build-record__heading p, html[data-theme="light"] .experience-heading > div:last-child p, html[data-theme="light"] .contact-copy > p, html[data-theme="light"] .craft-grid p, html[data-theme="light"] .contact-copy > div a { color: #475e54; }
+html[data-theme="light"] .skill-strip, html[data-theme="light"] .craft-grid, html[data-theme="light"] .craft-grid > div + div article, html[data-theme="light"] .contact footer { color: #1d2d28; border-color: #bbcfc2; }
+html[data-theme="light"] .project-stage { background: #f8fbf8; border-color: #bbcfc2; }
+html[data-theme="light"] .project-content { background: #f8fbf8; }
+html[data-theme="light"] .project-content > p, html[data-theme="light"] .case-study dd, html[data-theme="light"] .case-study__outcomes, html[data-theme="light"] .project-availability { color: #475e54 !important; }
+html[data-theme="light"] .project-tabs--plates button, html[data-theme="light"] .build-record__grid article { color: #1d2d28; border-color: #bbcfc2; background: rgba(255,255,255,.72); }
+html[data-theme="light"] .project-tabs--plates button.active { color: #1d2d28; border-color: #527d68; }
+html[data-theme="light"] .project-tabs__plate, html[data-theme="light"] .project-tabs--plates button.active .project-tabs__plate { color: #355b49; background: #d8e9dd; border-color: #bbcfc2; }
+html[data-theme="light"] .project-tabs__copy small, html[data-theme="light"] .project-tabs__arrow, html[data-theme="light"] .build-record__grid article > p, html[data-theme="light"] .build-record__grid li { color: #475e54; }
+html[data-theme="light"] .build-record__grid h3, html[data-theme="light"] .craft-grid h3, html[data-theme="light"] .craft-grid strong { color: #1d2d28; }
+html[data-theme="light"] .build-record__stack li, html[data-theme="light"] .credential-row span { color: #475e54; border-color: #bbcfc2; }
+html[data-theme="light"] .line-link, html[data-theme="light"] .build-record .line-link, html[data-theme="light"] .contact-link { color: #1d2d28; border-color: #9db7a6; }
+@media (max-width: 800px) { .craft-grid > div + div article { border-color: var(--ambient-line); } }

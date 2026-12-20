@@ -1,5 +1,7 @@
 # Authentication
 
+The sign-in entry point is currently removed from the portfolio. The implementation below is retained for possible future use and is not accessible merely by configuring credentials.
+
 ## Implementation
 
 The portfolio uses Supabase Auth as its authentication backend. The browser receives only a Supabase URL and publishable (or legacy anon) key; no service-role key, OAuth client secret, SMS key, or authenticator secret belongs in this repository or the client bundle.

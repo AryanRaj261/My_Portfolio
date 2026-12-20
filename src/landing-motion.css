@@ -1,0 +1,71 @@
+/* A quiet, continuously moving visual layer around the portrait. */
+.hero-atmosphere { background: radial-gradient(ellipse at 68% 45%, #40514d 0%, #202c2b 37%, #0c1515 82%); }
+.hero-atmosphere__glow { opacity: .9; filter: blur(24px); animation: avatar-glow 8s ease-in-out infinite alternate; }
+.hero-atmosphere__ring { border-color: rgba(223, 243, 232, .2); animation: halo-pulse 10s ease-in-out infinite alternate; }
+.hero-atmosphere__orbit { position: absolute; right: 7%; bottom: 10%; width: min(51vw, 680px); aspect-ratio: 1; border: 1px solid rgba(213, 240, 224, .09); border-radius: 50%; animation: halo-pulse 13s ease-in-out infinite alternate-reverse; }
+.hero-atmosphere__orbit::after { content: ""; position: absolute; width: 7px; height: 7px; left: 19%; top: 12%; border-radius: 50%; background: #d7eee0; box-shadow: 0 0 18px rgba(186, 230, 204, .8); }
+.hero-depth { position: absolute; right: 8%; bottom: 9%; width: min(49vw, 650px); aspect-ratio: 1; perspective: 1000px; }
+.hero-depth__rings { position: absolute; inset: 6%; border: 1px solid rgba(211, 243, 224, .24); border-radius: 50%; transform-style: preserve-3d; transform: rotateX(65deg) rotateY(12deg); animation: depth-orbit 24s linear infinite; }
+.hero-depth__rings::before, .hero-depth__rings::after { content: ""; position: absolute; inset: -1px; border: 1px solid rgba(211, 243, 224, .18); border-radius: 50%; }
+.hero-depth__rings::before { transform: rotateX(60deg); }
+.hero-depth__rings::after { transform: rotateY(60deg); }
+.hero-copy { padding-top: clamp(170px, 22vh, 235px); }
+.hero h1 { line-height: .99; }
+.hero-body { color: rgba(249,255,250,.88); }
+.hero-actions__primary { box-shadow: 0 8px 28px rgba(0,0,0,.16); }
+.hero-portrait img { filter: saturate(.8) contrast(1.02) brightness(1.04) drop-shadow(0 12px 32px rgba(10,25,20,.35)); }
+.hero-motion-control { position: absolute; z-index: 8; right: clamp(24px, 4vw, 56px); bottom: 75px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; color: #fff; background: rgba(9,21,18,.45); backdrop-filter: blur(12px); cursor: pointer; }
+.hero-motion-control:hover { background: rgba(35,60,49,.8); }
+.hero[data-motion-paused="true"] .hero-atmosphere__glow, .hero[data-motion-paused="true"] .hero-atmosphere__ring, .hero[data-motion-paused="true"] .hero-atmosphere__orbit, .hero[data-motion-paused="true"] .hero-depth__rings { animation-play-state: paused; }
+@keyframes halo-pulse { from { transform: scale(.97); opacity: .55; } to { transform: scale(1.025); opacity: 1; } }
+@keyframes depth-orbit { from { transform: rotateX(65deg) rotateY(12deg) rotateZ(0); } to { transform: rotateX(65deg) rotateY(12deg) rotateZ(360deg); } }
+@media (max-width: 800px) {
+  .hero-copy { padding-top: 150px; }
+  .hero-atmosphere__orbit { right: -27%; bottom: 9%; width: 95vw; }
+  .hero-depth { right: -28%; bottom: 10%; width: 90vw; }
+  .hero-motion-control { right: 24px; bottom: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere__glow, .hero-atmosphere__ring, .hero-atmosphere__orbit, .hero-depth__rings { animation: none; }
+}
+
+/* Soft card transitions and illuminated tiles. */
+.project-tabs--plates button, .build-record__grid article {
+  transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
+}
+.project-tabs--plates button.active {
+  box-shadow: 0 0 0 1px rgba(181,224,199,.14), 0 0 26px rgba(157,209,179,.13);
+}
+.project-tabs--plates button:focus-visible {
+  border-color: #c4ded0;
+  box-shadow: 0 0 0 1px rgba(196,222,208,.35), 0 0 32px rgba(157,209,179,.2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-tabs--plates button:hover, .build-record__grid article:hover {
+    transform: translateY(-3px);
+    border-color: rgba(196,222,208,.68);
+    box-shadow: 0 14px 32px rgba(0,0,0,.2), 0 0 32px rgba(157,209,179,.18), inset 0 1px rgba(237,255,245,.1);
+  }
+  html[data-theme="light"] .project-tabs--plates button:hover, html[data-theme="light"] .build-record__grid article:hover {
+    border-color: #729984;
+    box-shadow: 0 14px 30px rgba(43,73,55,.12), 0 0 30px rgba(123,184,146,.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-tabs--plates button, .build-record__grid article { transition: none; }
+  .project-tabs--plates button:hover, .build-record__grid article:hover { transform: none; }
+}
+
+/* Stronger ambient light without adding more moving elements. */
+.hero-atmosphere__glow { background: radial-gradient(circle, rgba(206,244,221,.48), rgba(139,208,173,.24) 35%, transparent 70%); }
+.hero-atmosphere__ring { border-color: rgba(208,248,223,.35); box-shadow: 0 0 80px rgba(150,227,182,.2), inset 0 0 75px rgba(158,226,187,.14); }
+.hero-depth__rings, .hero-depth__rings::before, .hero-depth__rings::after { border-color: rgba(202,247,220,.34); box-shadow: 0 0 14px rgba(166,236,192,.12); }
+.hero h1 em { text-shadow: 0 0 26px rgba(185,240,207,.35), 0 2px 20px rgba(0,0,0,.45); }
+.hero-actions__primary { box-shadow: 0 0 24px rgba(194,248,215,.24), 0 8px 28px rgba(0,0,0,.16); }
+.portfolio-nav { box-shadow: 0 8px 32px rgba(0,0,0,.16), 0 0 22px rgba(160,218,180,.08); }
+.project-tabs--plates button.active { box-shadow: 0 0 0 1px rgba(181,224,199,.25), 0 0 34px rgba(157,209,179,.24); }
+.portfolio-case, .experience-detail { box-shadow: 0 14px 45px rgba(0,0,0,.15), 0 0 36px rgba(157,209,179,.08); }
+@media (hover: hover) and (pointer: fine) {
+  .project-tabs--plates button:hover, .build-record__grid article:hover { box-shadow: 0 14px 32px rgba(0,0,0,.2), 0 0 42px rgba(157,209,179,.28), inset 0 1px rgba(237,255,245,.16); }
+  .hero-actions__primary:hover { box-shadow: 0 0 34px rgba(194,248,215,.4), 0 10px 28px rgba(0,0,0,.18); }
+}

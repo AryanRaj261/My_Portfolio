@@ -1,6 +1,6 @@
-import inkPreview from "../assets/img1.JPG";
-import gamilyPreview from "../assets/img2.JPG";
-import hungryTigerPreview from "../assets/img3.JPG";
+import inkPreview from "../assets/img1.webp";
+import gamilyPreview from "../assets/img2.webp";
+import hungryTigerPreview from "../assets/img3.webp";
 
 export const projects = [
   {
@@ -92,6 +92,7 @@ export const credentials = [
   "Introduction to Data Science · Cisco Networking Academy",
 ];
 
+export const siteUrl = (import.meta.env.VITE_SITE_URL || "https://my-portfolio-jade-nine-22.vercel.app").replace(/\/$/, "");
 export const portfolioRepository = "https://github.com/AryanRaj261/My_Portfolio";
 export const githubProfile = "https://github.com/AryanRaj261";
 export const linkedInProfile = "https://www.linkedin.com/in/aryan-raj-087a852aa/";

@@ -12,9 +12,9 @@ npm run test:e2e
 ## What is covered
 
 - Work project switching by pointer and keyboard.
-- Condensation canvas backing resolution.
-- Mobile navigation keyboard behavior.
-- Portfolio guide open/close behavior.
+- Avatar background and reduced-motion behavior.
+- Mobile navigation, Escape focus restoration, and switching to desktop.
+- Theme persistence and portfolio guide interactions, including consecutive questions.
 - Direct email contact path.
 
 ## Browser test design

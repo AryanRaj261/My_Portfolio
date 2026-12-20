@@ -15,19 +15,20 @@ This repository is a single-page personal portfolio for Aryan Raj. It presents s
 
 ```text
 src/main.jsx
-  └─ src/App.jsx
-      ├─ Portfolio command navigation + theme control + auth dialog
-      ├─ Hero + condensation canvas background
+  └─ src/App.jsx → PortfolioSections
+      ├─ Portfolio navigation + shared theme control
+      ├─ Hero + avatar and animated ambient background
       ├─ About, work, documented builds, experience, contact sections
       └─ PortfolioChatbot
 ```
 
-`App.jsx` owns navigation state, selected project state, auth-session awareness, and motion preferences. `PortfolioNav` owns responsive navigation behavior, while `AuthDialog` owns the browser-side Supabase Auth flows.
+`PortfolioSections` groups the portfolio sections and owns the active section, selected project, copy-email state, and motion preferences. `PortfolioNav` owns responsive navigation and shared theme state. `ScrollRail` shows live scroll telemetry on desktop. `SceneErrorBoundary` isolates optional WebGL/Canvas layers (`HeroSculpture`, `ContactDepthCanvas`). `PortfolioChatbot` powers the bottom-right AI assistant from `src/data/portfolio.js` with optional `VITE_AI_CHAT_ENDPOINT` support.
 
 ## Quality gates
 
 ```bash
 npm run lint
+npm run typecheck
 npm run build
 npm run test:e2e
 ```

@@ -1,20 +1,32 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import { ThemeToggle } from "./ThemeToggle";
+import { useTheme } from "./useTheme";
+import { CommandPalette } from "./CommandPalette";
 
-export function PortfolioNav({ activeSection, navItems, onOpenAuth, scrollProgress, user }) {
+export function PortfolioNav({ activeSection, navItems, scrollProgress }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useTheme();
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
     const originalOverflow = document.body.style.overflow;
-    const closeOnEscape = (event) => event.key === "Escape" && setMenuOpen(false);
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const mobile = window.matchMedia("(max-width: 700px)");
+    const closeOnResize = () => { if (!mobile.matches) setMenuOpen(false); };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
+    mobile.addEventListener("change", closeOnResize);
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", closeOnEscape);
+      mobile.removeEventListener("change", closeOnResize);
     };
   }, [menuOpen]);
 
@@ -27,18 +39,17 @@ export function PortfolioNav({ activeSection, navItems, onOpenAuth, scrollProgre
         </nav>
         <div className="portfolio-nav__actions">
           <a className="portfolio-nav__availability" href="#contact"><i /> Available for work</a>
-          <ThemeToggle />
-          <button className="portfolio-nav__auth" type="button" onClick={onOpenAuth}>{user ? "Account" : "Log in"}</button>
+          <ThemeToggle theme={theme} setTheme={setTheme} />
         </div>
-        <div className="portfolio-nav__mobile-actions"><ThemeToggle /></div>
-        <button className="portfolio-nav__menu" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <FiX /> : <FiMenu />}</button>
+        <CommandPalette onOpen={() => setMenuOpen(false)} />
+        <div className="portfolio-nav__mobile-actions"><ThemeToggle theme={theme} setTheme={setTheme} /></div>
+        <button ref={menuButtonRef} className="portfolio-nav__menu" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls={menuOpen ? "mobile-navigation" : undefined} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <FiX /> : <FiMenu />}</button>
         <motion.span className="portfolio-nav__progress" style={{ scaleX: scrollProgress }} aria-hidden="true" />
       </header>
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav className="portfolio-nav__sheet" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(100% 0 0 0)" }} transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }} aria-label="Mobile navigation">
+          <motion.nav id="mobile-navigation" className="portfolio-nav__sheet" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(100% 0 0 0)" }} transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }} aria-label="Mobile navigation">
             {navItems.map(([label, id], index) => <a onClick={() => setMenuOpen(false)} key={id} href={`#${id}`}><small>0{index + 1}</small>{label}</a>)}
-            <button className="portfolio-nav__sheet-auth" type="button" onClick={() => { setMenuOpen(false); onOpenAuth(); }}>{user ? "Open account" : "Log in or sign up"}</button>
           </motion.nav>
         )}
       </AnimatePresence>

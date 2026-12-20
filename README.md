@@ -26,9 +26,9 @@ npm run typecheck
 npm run test:e2e
 ```
 
-## Authentication setup
+## AI Assistant
 
-The portfolio includes a Supabase Auth integration for email/phone OTP, Google/Facebook/X OAuth, and authenticator-app MFA. It remains safely inactive until `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` are configured. See [authentication setup](docs/auth.md).
+The bottom-right AI Assistant answers questions directly from `src/data/portfolio.js` with zero backend required. To connect a live backend LLM endpoint, set `VITE_AI_CHAT_ENDPOINT` in `.env` (see `.env.example`). Never expose private API keys in `VITE_` variables.
 
 ## Deployment SEO
 
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env` and set the final public site URL before deploying
 
     VITE_SITE_URL=https://your-domain.example
 
-This emits canonical, Open Graph, Twitter, structured-data, sitemap, and robots URLs during the production build. The social image is `public/og-cover.png`. On Vercel, the deployment URL is used automatically until you set `VITE_SITE_URL` to a custom domain.
+This emits canonical, Open Graph, Twitter, structured-data, sitemap, and robots URLs during the production build. The social image is `public/og-cover.png`. Without `VITE_SITE_URL`, the build uses the stable default URL in `vite.config.js`.
 
 ## Browser checks
 

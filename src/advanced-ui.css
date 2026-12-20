@@ -1,0 +1,247 @@
+/* Ambient bento surfaces and an accessible command palette. */
+.portfolio-nav__command { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-left: 12px; padding: 0 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; color: #f1f7f2; background: rgba(255,255,255,.06); cursor: pointer; font: 500 .75rem var(--sans); }
+.portfolio-nav__command svg { width: 16px; height: 16px; }
+.portfolio-nav__command kbd { padding: 2px 5px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #d5e4db; font: .7rem var(--sans); }
+.portfolio-nav__command:hover, .portfolio-nav__command:focus-visible { background: rgba(210,243,223,.14); border-color: rgba(196,222,208,.5); }
+.command-dialog { position: fixed; z-index: 100; width: min(560px, calc(100% - 32px)); max-height: min(70vh, 570px); margin: min(16vh, 120px) auto auto; padding: 22px; overflow: auto; border: 1px solid rgba(203,231,213,.28); border-radius: 20px; color: #f1f7f2; background: #182622; box-shadow: 0 24px 90px rgba(0,0,0,.48), 0 0 60px rgba(144,209,174,.1); }
+.command-dialog::backdrop { background: rgba(3,10,8,.7); backdrop-filter: blur(7px); }
+.command-dialog[open] { animation: command-enter .2s ease-out both; }
+.command-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.command-dialog__header h2 { margin: 0; font: 600 1rem/1.3 var(--sans); }
+.command-dialog__header button { display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 10px; color: inherit; background: rgba(255,255,255,.07); cursor: pointer; }
+.command-dialog__search { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 0 14px; border: 1px solid rgba(203,231,213,.25); border-radius: 12px; background: rgba(0,0,0,.18); }
+.command-dialog__search input { min-width: 0; width: 100%; height: 48px; border: 0; outline: 0; color: #fff; background: transparent; font: 1rem var(--sans); }
+.command-dialog__search:focus-within { outline: 2px solid #b6e3c8; outline-offset: 2px; }
+.command-dialog__results { display: grid; gap: 4px; max-height: 280px; overflow-y: auto; margin-top: 14px; }
+.command-dialog__results a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 12px; border-radius: 9px; color: #e7f1e9; font-size: .9375rem; }
+.command-dialog__results a:hover, .command-dialog__results a:focus-visible { background: rgba(193,232,208,.12); }
+.command-dialog__results p, .command-dialog__hint { color: #bacfc2; font-size: .8125rem; }
+.command-dialog__hint { margin: 18px 0 0; }
+@keyframes command-enter { from { opacity: 0; transform: translateY(-8px) scale(.985); } to { opacity: 1; transform: none; } }
+.build-record__grid { grid-template-columns: 2fr 1fr 1fr; }
+.project-tabs--plates button::before { display: block; inset: 0; background: radial-gradient(250px circle at var(--spot-x,50%) var(--spot-y,50%), rgba(184,238,204,.2), transparent 70%); opacity: 0; transition: opacity .3s ease; }
+.project-tabs--plates button:hover::before, .project-tabs--plates button:focus-visible::before { opacity: 1; }
+.hero-atmosphere__glow { background: radial-gradient(circle, rgba(205,244,221,.52), rgba(104,177,160,.26) 42%, transparent 72%); }
+.portfolio-nav { transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.about, .work, .build-record, .experience, .contact, .project-content { transition: color .35s ease, background-color .35s ease; }
+@media (max-width: 1000px) { .build-record__grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .build-record__grid > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .portfolio-nav__command { margin-left: auto; min-width: 40px; justify-content: center; padding: 0; } .portfolio-nav__command span, .portfolio-nav__command kbd { display: none; } .portfolio-nav__mobile-actions { margin-left: 6px; } .build-record__grid { grid-template-columns: minmax(0,1fr); } .build-record__grid > div:first-child { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .command-dialog[open] { animation: none; } .portfolio-nav, .about, .work, .build-record, .experience, .contact, .project-content, .project-tabs--plates button::before { transition: none; } }
+
+/* Scroll telemetry rail (desktop only) */
+.scroll-rail {
+  position: fixed;
+  z-index: 35;
+  top: 50%;
+  right: clamp(14px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 7px;
+  border: 1px solid rgba(224, 241, 232, .16);
+  border-radius: 999px;
+  background: rgba(16, 23, 25, .42);
+  backdrop-filter: blur(14px);
+  transform: translateY(-50%);
+}
+.scroll-rail nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.scroll-rail__track {
+  position: relative;
+  width: 2px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(224, 241, 232, .16);
+  overflow: hidden;
+}
+.scroll-rail__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #e5f5ec, #9fd8bb);
+  transform-origin: top;
+}
+.scroll-rail__item {
+  position: relative;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+.scroll-rail__dot {
+  position: relative;
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(224, 241, 232, .45);
+  transition: transform .25s ease, background-color .25s ease;
+}
+.scroll-rail__item:hover .scroll-rail__dot,
+.scroll-rail__item.is-active .scroll-rail__dot {
+  background: #c4ded0;
+  transform: scale(1.25);
+}
+.scroll-rail__dot-ring {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(196, 222, 208, .75);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(174, 230, 198, .35);
+}
+.scroll-rail__label {
+  position: absolute;
+  right: 28px;
+  padding: 4px 8px;
+  border: 1px solid rgba(224, 241, 232, .18);
+  border-radius: 6px;
+  background: rgba(16, 23, 25, .86);
+  color: #edf5ef;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.scroll-rail__item:hover .scroll-rail__label,
+.scroll-rail__item:focus-visible .scroll-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+.scroll-rail__percent {
+  color: #c4ded0;
+  font: 500 9px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+html[data-theme="light"] .scroll-rail {
+  border-color: rgba(64, 106, 88, .18);
+  background: rgba(242, 247, 243, .72);
+}
+html[data-theme="light"] .scroll-rail__track { background: rgba(64, 106, 88, .16); }
+html[data-theme="light"] .scroll-rail__fill { background: linear-gradient(180deg, #406a58, #6c9d87); }
+html[data-theme="light"] .scroll-rail__dot { background: rgba(64, 106, 88, .35); }
+html[data-theme="light"] .scroll-rail__item:hover .scroll-rail__dot,
+html[data-theme="light"] .scroll-rail__item.is-active .scroll-rail__dot { background: #2d5544; }
+html[data-theme="light"] .scroll-rail__dot-ring { border-color: #406a58; box-shadow: none; }
+html[data-theme="light"] .scroll-rail__label {
+  border-color: rgba(64, 106, 88, .22);
+  background: rgba(255, 255, 255, .94);
+  color: #1d2d28;
+}
+html[data-theme="light"] .scroll-rail__percent { color: #365c4b; }
+
+/* One-click copy email button */
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ambient-line);
+  border-radius: 999px;
+  background: rgba(196, 222, 208, .08);
+  color: var(--ambient-text);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .25s ease, background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.copy-email-btn:hover {
+  border-color: rgba(196, 222, 208, .65);
+  background: rgba(196, 222, 208, .18);
+  color: #fff;
+}
+.copy-email-btn.is-copied {
+  border-color: #84d3a7;
+  background: rgba(132, 211, 167, .2);
+  color: #dcf7e7;
+}
+html[data-theme="light"] .copy-email-btn {
+  border-color: #9db7a6;
+  background: rgba(255, 255, 255, .7);
+  color: #1d2d28;
+}
+html[data-theme="light"] .copy-email-btn:hover {
+  border-color: #406a58;
+  background: #e1efe6;
+}
+html[data-theme="light"] .copy-email-btn.is-copied {
+  border-color: #2f6c4f;
+  background: #d2ebdc;
+  color: #143626;
+}
+
+/* Footer live clock & back-to-top link */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.footer-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.footer-clock i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #78d9a0;
+  box-shadow: 0 0 10px rgba(120, 217, 160, .85);
+  animation: signal 2.4s ease-in-out infinite;
+}
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--ambient-line);
+  border-radius: 999px;
+  background: rgba(196, 222, 208, .06);
+  color: var(--ambient-text);
+  transition: border-color .25s ease, background-color .25s ease, color .25s ease;
+}
+.back-to-top:hover {
+  border-color: rgba(196, 222, 208, .65);
+  background: rgba(196, 222, 208, .16);
+  color: var(--ambient-accent);
+}
+html[data-theme="light"] .back-to-top {
+  border-color: #9db7a6;
+  background: rgba(255, 255, 255, .65);
+  color: #1d2d28;
+}
+
+/* Ensure subtle glass highlight on nav */
+.portfolio-nav {
+  background-image: linear-gradient(125deg, rgba(255, 255, 255, .07), transparent 45%, rgba(196, 222, 208, .05));
+}
+
+/* Consistent typography token override after legacy layers */
+:root {
+  --sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 1120px) {
+  .scroll-rail { display: none; }
+}
+@media (max-width: 540px) {
+  .copy-email-btn { width: 100%; justify-content: center; }
+  .footer-meta { gap: 12px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-clock i { animation: none; }
+  .scroll-rail__dot, .scroll-rail__label, .copy-email-btn, .back-to-top { transition: none; }
+}

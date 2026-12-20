@@ -1,0 +1,70 @@
+/* Shared typography and spacing, layered over the existing visual theme. */
+:root {
+  --sans: "Manrope", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "DM Mono", monospace;
+  --page-gutter: max(24px, calc((100vw - 1280px) / 2));
+}
+
+body, button, input { font-family: var(--sans); }
+body { font-size: 1rem; line-height: 1.6; }
+.section { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+.hero-copy { width: min(760px, 65vw); padding-left: var(--page-gutter); }
+.hero h1, .section h2 {
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.hero h1 { font-size: clamp(3.1rem, 6.5vw, 7rem); }
+.section h2 { font-size: clamp(3rem, 6vw, 6rem); }
+.hero h1 em, .section h2 em { font-style: normal; }
+.eyebrow, .project-index, .case-study dt {
+  font-family: var(--mono);
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .1em;
+}
+.hero-body, .about-copy p, .experience-heading > div:last-child p, .contact-copy > p {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.75;
+  letter-spacing: -.01em;
+}
+.hero-actions a, .line-link { font-size: .75rem; font-weight: 700; letter-spacing: .07em; }
+.hero-actions a { min-height: 48px; padding-inline: 20px; }
+.about-grid, .experience-heading, .contact-grid, .build-record__heading {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: end;
+  gap: clamp(40px, 7vw, 110px);
+}
+.about-grid h2, .experience-heading h2, .contact-grid h2, .build-record__heading h2 { margin: 0; }
+.build-record__heading h2 { font-family: var(--sans); font-size: clamp(2.8rem, 5.5vw, 5.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.065em; }
+.build-record__heading h2 em { font-style: normal; }
+.build-record__heading p { max-width: 44ch; font-size: 1rem; line-height: 1.7; }
+.build-record__grid h3 { font-family: var(--sans); font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; }
+.build-record__grid article > p { min-height: 2.8em; margin-bottom: 28px; font-size: .75rem; line-height: 1.4; }
+.build-record__grid li, .case-study dd, .case-study__outcomes { font-size: .9375rem; line-height: 1.65; }
+.project-content h2 { font-size: clamp(2.4rem, 4.2vw, 4.5rem); line-height: 1.06; }
+.project-content { min-width: 0; }
+.project-tabs__copy { min-width: 0; line-height: 1.25; }
+.craft-grid h3 { font-size: 1.5rem; line-height: 1.2; }
+.contact-link { overflow-wrap: anywhere; }
+.portfolio-nav__links a, .portfolio-nav__availability { font-size: .75rem; }
+
+@media (max-width: 800px) {
+  .hero-copy { width: 100%; padding-left: 24px; padding-right: 24px; }
+  .hero h1 { font-size: clamp(2.35rem, 9vw, 4.4rem); line-height: 1.05; letter-spacing: -.055em; }
+  .section h2, .build-record__heading h2 { font-size: clamp(2.65rem, 9.5vw, 4.5rem); line-height: 1.05; }
+  .about-grid, .experience-heading, .contact-grid, .build-record__heading { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .section { padding-left: 24px; padding-right: 24px; }
+  .build-record__grid article > p { min-height: 0; margin-bottom: 20px; }
+  .project-content h2 { font-size: clamp(2.3rem, 9vw, 3.5rem); }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 2.25rem; }
+  .hero-actions { gap: 9px; }
+  .hero-actions a { padding-inline: 14px; }
+}
