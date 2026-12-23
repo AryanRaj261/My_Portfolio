@@ -88,7 +88,7 @@ function localReplyFor(message, email) {
     return {
       text: "Aryan builds frontend UI work with clear information hierarchy, responsive layouts and purposeful motion—primarily in React, JavaScript, and modern CSS with 3D depth enhancements.",
       action: { label: "See approach", href: "#about" },
-      followUps: ["Tell me about Ink Creative Studio", "What is the main stack?", "What is his experience?"],
+      followUps: ["Tell me about Ink Creative Studio", "What is the main stack?", "How can I get in touch?"],
     };
   }
 

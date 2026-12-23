@@ -164,8 +164,8 @@ test("answers consecutive portfolio guide questions", async ({ page }) => {
   await page.getByRole("button", { name: "Open portfolio guide" }).click();
   const guide = page.getByRole("region", { name: "A quick way to explore." });
   await guide.getByRole("button", { name: "What does Aryan build?" }).click();
-  await guide.getByRole("button", { name: "How can I get in touch?" }).click();
   await expect(guide.getByText(/frontend UI work/i)).toBeVisible();
+  await guide.getByRole("button", { name: "How can I get in touch?" }).click();
   await expect(guide.getByText(/email Aryan directly/i)).toBeVisible();
 });
 
