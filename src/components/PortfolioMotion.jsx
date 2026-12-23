@@ -50,6 +50,18 @@ export function PortfolioMotion() {
           ease: "none",
           scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
         });
+        gsap.to(".hero-copy", {
+          yPercent: -8,
+          opacity: 0.35,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "85% top", scrub: true },
+        });
+        gsap.to(".hero-bottom", {
+          opacity: 0,
+          y: 12,
+          ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "35% top", scrub: true },
+        });
 
         // Subtle horizontal parallax drift on skill strip
         const skillStrip = document.querySelector(".skill-strip");
@@ -121,17 +133,33 @@ export function PortfolioMotion() {
             once: true,
             onEnter: () => gsap.fromTo(
               surface,
-              { rotationX: 5, y: 24, transformPerspective: 1200 },
+              { rotationX: 6, y: 28, scale: 0.985, transformPerspective: 1200 },
               {
                 rotationX: 0,
                 y: 0,
-                duration: 0.85,
+                scale: 1,
+                duration: 0.9,
                 ease: "power3.out",
                 clearProps: "transform",
               },
             ),
           });
         });
+
+        // Subtle ambient scroll scrub on contact horizon grid
+        const contactGrid = document.querySelector(".contact-depth-grid");
+        if (contactGrid) {
+          gsap.fromTo(
+            contactGrid,
+            { yPercent: 12, opacity: 0.5 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: { trigger: ".contact", start: "top bottom", end: "center center", scrub: true },
+            },
+          );
+        }
       });
 
       const bindings = [];

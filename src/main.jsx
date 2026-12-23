@@ -12,6 +12,7 @@ import "./interview.css";
 import "./depth.css";
 import "lenis/dist/lenis.css";
 import "./advanced-ui.css";
+import "./effects-polish.css";
 import "./chatbot.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

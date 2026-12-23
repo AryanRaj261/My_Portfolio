@@ -201,6 +201,8 @@ export function HeroSculpture({ paused = false }) {
     let contextLost = false;
     let targetX = 0;
     let targetY = 0;
+    let prevPointerX = 0;
+    let pointerVelocity = 0;
     let smoothX = 0;
     let smoothY = 0;
     let scrollRatio = 0;
@@ -245,8 +247,12 @@ export function HeroSculpture({ paused = false }) {
 
     const move = (event) => {
       if (reducedMotion.matches || pausedRef.current) return;
-      targetY = (event.clientX / window.innerWidth - 0.5) * 0.72;
-      targetX = (event.clientY / window.innerHeight - 0.5) * 0.48;
+      const nx = event.clientX / window.innerWidth - 0.5;
+      const ny = event.clientY / window.innerHeight - 0.5;
+      pointerVelocity = Math.max(-0.18, Math.min(0.18, (nx - prevPointerX) * 2.4));
+      prevPointerX = nx;
+      targetY = nx * 0.78;
+      targetX = ny * 0.52;
     };
 
     const onScroll = () => {
@@ -259,35 +265,40 @@ export function HeroSculpture({ paused = false }) {
       lastTime = now;
       elapsed += dt;
 
-      smoothX += (targetX - smoothX) * 0.05;
-      smoothY += (targetY - smoothY) * 0.05;
+      smoothX += (targetX - smoothX) * 0.055;
+      smoothY += (targetY - smoothY) * 0.055;
       smoothScroll += (scrollRatio - smoothScroll) * 0.08;
+      pointerVelocity *= 0.94;
 
-      knot.rotation.y += dt * 0.24;
-      knot.rotation.x += dt * 0.08;
+      knot.rotation.y += dt * 0.26 + pointerVelocity * dt * 2.2;
+      knot.rotation.x += dt * 0.09;
 
-      wireShell.rotation.y -= dt * 0.09;
-      wireShell.rotation.x += dt * 0.05;
-      const wireScale = 1 + Math.sin(elapsed * 0.9) * 0.025 + smoothScroll * 0.14;
+      wireShell.rotation.y -= dt * 0.1 + pointerVelocity * dt * 0.9;
+      wireShell.rotation.x += dt * 0.055;
+      const wireScale = 1 + Math.sin(elapsed * 1.05) * 0.032 + smoothScroll * 0.16;
       wireShell.scale.setScalar(wireScale);
 
-      ringGroupPrimary.rotation.z += dt * 0.22;
-      ringGroupSecondary.rotation.z -= dt * 0.16;
-      ringGroupSecondary.rotation.x = 0.55 + Math.sin(elapsed * 0.45) * 0.08;
+      ringGroupPrimary.rotation.z += dt * 0.26;
+      ringGroupSecondary.rotation.z -= dt * 0.19;
+      ringGroupSecondary.rotation.x = 0.55 + Math.sin(elapsed * 0.52) * 0.11;
 
-      sculpture.rotation.x = smoothX + smoothScroll * 0.55;
-      sculpture.rotation.y = smoothY * 0.9 + smoothScroll * 0.65;
-      sculpture.rotation.z = smoothY * 0.24;
-      sculpture.position.y = Math.sin(elapsed * 0.8) * 0.12 - smoothScroll * 0.6;
+      sculpture.rotation.x = smoothX + smoothScroll * 0.62;
+      sculpture.rotation.y = smoothY * 0.95 + smoothScroll * 0.75;
+      sculpture.rotation.z = smoothY * 0.28 + Math.sin(elapsed * 0.35) * 0.04;
+      sculpture.position.y = Math.sin(elapsed * 0.9) * 0.15 - smoothScroll * 0.65;
 
-      particles.rotation.y = elapsed * 0.04 + smoothY * 0.35;
-      particles.rotation.x = smoothX * 0.28 + smoothScroll * 0.25;
+      particles.rotation.y = elapsed * 0.05 + smoothY * 0.4;
+      particles.rotation.x = smoothX * 0.3 + smoothScroll * 0.28;
+      particleMaterial.size = 0.04 + Math.sin(elapsed * 1.8) * 0.008;
 
-      // Subtle animated rim light orbit for alive metallic reflections
-      rimCool.position.x = Math.cos(elapsed * 0.55) * 3.4;
-      rimCool.position.y = Math.sin(elapsed * 0.42) * 2.4;
+      // Dual orbiting rim lights for alive metallic reflections
+      rimCool.position.x = Math.cos(elapsed * 0.65) * 3.6;
+      rimCool.position.y = Math.sin(elapsed * 0.48) * 2.6;
+      rimWarm.position.x = Math.cos(elapsed * 0.42 + Math.PI) * 3.2;
+      rimWarm.position.y = Math.sin(elapsed * 0.58 + 1.1) * 2.2;
 
-      camera.position.z = 8.4 - smoothScroll * 1.1;
+      camera.position.z = 8.4 - smoothScroll * 1.35;
+      camera.position.x = smoothY * 0.4;
       camera.lookAt(0, sculpture.position.y * 0.18, 0);
 
       draw();
