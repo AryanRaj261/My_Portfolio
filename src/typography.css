@@ -1,8 +1,9 @@
 /* Shared typography and spacing, layered over the existing visual theme. */
 :root {
-  --sans: "Manrope", Arial, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
-  --mono: "DM Mono", monospace;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --serif: "Space Grotesk", system-ui, sans-serif;
   --page-gutter: max(24px, calc((100vw - 1280px) / 2));
 }
 
@@ -11,10 +12,10 @@ body { font-size: 1rem; line-height: 1.6; }
 .section { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
 .hero-copy { width: min(760px, 65vw); padding-left: var(--page-gutter); }
 .hero h1, .section h2 {
-  font-family: var(--sans);
-  font-weight: 800;
-  letter-spacing: -.065em;
-  line-height: 1.02;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.0;
   text-wrap: balance;
 }
 .hero h1 { font-size: clamp(3.1rem, 6.5vw, 7rem); }
@@ -40,10 +41,10 @@ body { font-size: 1rem; line-height: 1.6; }
   gap: clamp(40px, 7vw, 110px);
 }
 .about-grid h2, .experience-heading h2, .contact-grid h2, .build-record__heading h2 { margin: 0; }
-.build-record__heading h2 { font-family: var(--sans); font-size: clamp(2.8rem, 5.5vw, 5.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.065em; }
+.build-record__heading h2 { font-family: var(--display); font-size: clamp(2.4rem, 5.2vw, 5.2rem); font-weight: 700; line-height: 1.02; letter-spacing: -.045em; }
 .build-record__heading h2 em { font-style: normal; }
 .build-record__heading p { max-width: 44ch; font-size: 1rem; line-height: 1.7; }
-.build-record__grid h3 { font-family: var(--sans); font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; }
+.build-record__grid h3 { font-family: var(--display); font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .build-record__grid article > p { min-height: 2.8em; margin-bottom: 28px; font-size: .75rem; line-height: 1.4; }
 .build-record__grid li, .case-study dd, .case-study__outcomes { font-size: .9375rem; line-height: 1.65; }
 .project-content h2 { font-size: clamp(2.4rem, 4.2vw, 4.5rem); line-height: 1.06; }

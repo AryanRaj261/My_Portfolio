@@ -28,7 +28,6 @@ src/main.jsx
 
 ```bash
 npm run lint
-npm run typecheck
 npm run build
 npm run test:e2e
 ```

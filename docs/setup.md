@@ -14,7 +14,12 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-Authentication is currently disconnected from the portfolio navigation. Its retained implementation and configuration are described in [auth.md](./auth.md); credentials alone will not expose a sign-in interface. Do not add service-role keys to the frontend.
+## Environment variables
+
+Copy `.env.example` to `.env` if you need to override defaults:
+
+- `VITE_SITE_URL` — optional canonical production URL (defaults to `https://my-portfolio-jade-nine-22.vercel.app`).
+- `VITE_AI_CHAT_ENDPOINT` — optional backend endpoint for the AI Assistant (`POST { message, history } -> { reply, action?, followUps? }`). Never place private API keys in `VITE_` variables.
 
 ## Production preview
 
@@ -27,10 +32,10 @@ npm run preview
 
 ```bash
 npm run lint
-npm run typecheck
+npm run build
 npm run test:e2e
 ```
 
 ## Deployment
 
-The repository deploys from `main` through Vercel. Verify the build passes locally before pushing. When a custom domain is ready, update canonical and social metadata, `robots.txt`, and `sitemap.xml` together.
+The repository deploys from `main` through Vercel. Verify the build passes locally before pushing. When a custom domain is ready, set `VITE_SITE_URL` so canonical/social metadata, `robots.txt`, and `sitemap.xml` are generated together.

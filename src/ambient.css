@@ -47,13 +47,6 @@
 .build-record__grid article > p { color: var(--ambient-muted); }
 .build-record__stack li, .credential-row span { color: #d9e8df; border-color: var(--ambient-line); }
 .contact footer { color: var(--ambient-muted); }
-.portfolio-chat__launcher { background: #344b43; border-color: #93b7a5; }
-.portfolio-chat__launcher::before { background: #283b35; }
-.portfolio-chat__launcher-glow { background: #c4ded066; }
-.portfolio-chat__panel { background: #1d2c29; border-color: var(--ambient-line); }
-.portfolio-chat__header { background: #273b35; }
-.portfolio-chat__header p, .portfolio-chat__message a { color: #c4ded0; }
-.portfolio-chat__form button { color: #14201d; background: #e5f0e9; }
 
 html[data-theme="light"] .portfolio { background: #edf3ef; color: #1d2d28; }
 html[data-theme="light"] .about, html[data-theme="light"] .work, html[data-theme="light"] .build-record, html[data-theme="light"] .experience, html[data-theme="light"] .contact {

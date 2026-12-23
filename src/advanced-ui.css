@@ -230,8 +230,25 @@ html[data-theme="light"] .back-to-top {
 
 /* Consistent typography token override after legacy layers */
 :root {
-  --sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --mono: "DM Mono", ui-monospace, monospace;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+.section h2,
+.build-record__heading h2,
+.build-record__grid h3,
+.portfolio-case h3,
+.experience-detail h3,
+.craft-grid h3,
+.project-tabs__plate,
+.project-tabs__copy {
+  font-family: var(--display);
+}
+.hero h1 em {
+  color: #e6f5ec;
+}
+html[data-theme="light"] .hero h1 em {
+  color: #d6f0e1;
 }
 
 @media (max-width: 1120px) {

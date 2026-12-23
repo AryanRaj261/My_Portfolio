@@ -1,14 +1,12 @@
 /* Aurai-inspired glass and soft portrait treatment, preserving the portfolio layout. */
-.cinematic-background { background: linear-gradient(145deg, #788583, #495755 55%, #273330); }
-.cinematic-background video { object-position: 80% center; }
 .hero::before, html[data-theme="light"] .hero::before, .hero::after { background: none; animation: none; }
-.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.025em; font-size: clamp(2.8rem, 11vw, 7.8rem); text-shadow: 0 2px 24px rgba(0,0,0,.42); }
-.hero h1 em { color: #fff; font-style: italic; }
-@media (min-width: 801px) { .hero h1 { font-size: clamp(3.8rem, 7.8vw, 7.8rem); } }
+.hero h1 { font-family: var(--display); font-weight: 700; letter-spacing: -.045em; line-height: .98; font-size: clamp(2.1rem, 8.8vw, 6.1rem); text-shadow: 0 2px 24px rgba(0,0,0,.42); }
+.hero h1 em { color: #c4ded0; font-style: normal; }
+@media (min-width: 801px) { .hero h1 { font-size: clamp(3.15rem, 6vw, 6.2rem); } }
 .hero-copy .eyebrow, html[data-theme="light"] .hero-copy .eyebrow { color: #fff; }
 .hero-body, html[data-theme="light"] .hero-body, .hero-explore, html[data-theme="light"] .hero-explore { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.75); }
 .portfolio-nav, html[data-theme="light"] .portfolio-nav { background: rgba(0,0,0,.2); border-color: rgba(255,255,255,.16); backdrop-filter: blur(16px); box-shadow: 0 8px 28px rgba(0,0,0,.1); }
-.portfolio-nav__brand, html[data-theme="light"] .portfolio-nav__brand { font-family: "Instrument Serif", Georgia, serif; font-size: 23px; letter-spacing: -.02em; color: #fff; font-weight: 400; }
+.portfolio-nav__brand, html[data-theme="light"] .portfolio-nav__brand { font-family: var(--display); font-size: 19px; letter-spacing: -.04em; color: #fff; font-weight: 700; }
 .portfolio-nav__brand span { color: #fff; }
 .portfolio-nav__links a, .portfolio-nav__availability, html[data-theme="light"] .portfolio-nav__links a, html[data-theme="light"] .portfolio-nav__availability { color: rgba(255,255,255,.88); }
 .portfolio-nav__links a:hover, .portfolio-nav__links a[aria-current="page"], html[data-theme="light"] .portfolio-nav__links a:hover, html[data-theme="light"] .portfolio-nav__links a[aria-current="page"], .portfolio-nav__menu, html[data-theme="light"] .portfolio-nav__menu { color: #fff; }
@@ -22,8 +20,6 @@
 .hero-atmosphere__glow { position: absolute; right: 6%; bottom: 4%; width: min(58vw, 760px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(183,207,198,.34) 0%, rgba(132,171,161,.16) 35%, transparent 68%); filter: blur(18px); animation: avatar-glow 7s ease-in-out infinite alternate; }
 .hero-atmosphere__ring { position: absolute; right: 10%; bottom: 13%; width: min(45vw, 600px); aspect-ratio: 1; border: 1px solid rgba(225,241,231,.16); border-radius: 50%; box-shadow: 0 0 65px rgba(169,206,190,.1), inset 0 0 60px rgba(169,206,190,.08); }
 @keyframes avatar-glow { from { opacity: .65; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
-@media (min-width: 768px) { .cinematic-background video { object-position: right center; } }
-@media (min-width: 1024px) { .cinematic-background video { object-position: center center; } }
 @media (max-width: 800px) {
   .hero-body, html[data-theme="light"] .hero-body { color: #fff; background: none; }
   .hero-actions__secondary, html[data-theme="light"] .hero-actions__secondary { background: rgba(0,0,0,.25); }
