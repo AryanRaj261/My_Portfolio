@@ -125,12 +125,12 @@ export function PortfolioSections() {
       </section>
 
       <section id="work" className="work section" aria-labelledby="work-title">
-        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>Independent concepts · choose a project</span></Reveal>
+        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>Live repository & interface concepts · choose a project</span></Reveal>
         <Reveal className="project-stage">
           <AnimatePresence mode="wait"><motion.div className="project-image" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 7%)", scale: 1.04, rotateY: -3 }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)", scale: 1, rotateY: 0 }} exit={reduceMotion ? {} : { opacity: 0, clipPath: "inset(0 7% 0 0)", scale: .98, rotateY: 3 }} style={{ transformPerspective: 1000 }} transition={{ duration: reduceMotion ? 0 : .72, ease: [0.16, 1, .3, 1] }}><img src={currentProject.image} alt={currentProject.name + " project preview"} /><span className="project-image__wash" /><span className="project-image__label">Selected interface / {currentProject.id}</span></motion.div></AnimatePresence>
           <AnimatePresence mode="wait">
           <motion.div id="project-panel" role="tabpanel" aria-labelledby={`project-tab-${activeProject}`} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
-            <div className="project-index"><span>{currentProject.id} / 03</span><span>Independent concept</span></div>
+            <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span>{currentProject.badge ?? "Independent concept"}</span></div>
             <p>{currentProject.kind}</p>
             <h2 id="work-title">{currentProject.name}</h2>
             <div className="project-rule" />
@@ -156,7 +156,7 @@ export function PortfolioSections() {
           {projects.map((project, index) => (
             <button key={project.id} id={`project-tab-${index}`} role="tab" aria-controls="project-panel" aria-selected={index === activeProject} tabIndex={index === activeProject ? 0 : -1} onKeyDown={(event) => handleProjectKeyDown(event, index)} onClick={() => selectProject(index)} className={index === activeProject ? "active" : ""}>
               <span className="project-tabs__plate" aria-hidden="true">{project.id}</span>
-              <span className="project-tabs__copy"><small>{project.id} / 03 · Project</small>{project.name}</span>
+              <span className="project-tabs__copy"><small>{project.id} / {String(projects.length).padStart(2, "0")} · {project.repositoryUrl ? "Open source" : "Concept"}</small>{project.name}</span>
               <span className="project-tabs__arrow" aria-hidden="true">↗</span>
               {index === activeProject && <motion.span className="project-tabs__active" layoutId="active-project-plate" transition={{ type: "spring", stiffness: 350, damping: 30 }} />}
             </button>

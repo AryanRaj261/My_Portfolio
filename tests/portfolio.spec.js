@@ -222,3 +222,15 @@ test("matches AI assistant intents with word boundaries instead of substrings", 
   await expect(guide.getByText(/email Aryan directly/i)).toBeVisible();
   await expect(guide.getByText(/Ink Creative Studio \(Independent/i)).toHaveCount(0);
 });
+
+test("connects the Foodie GitHub repository in the work section", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await page.getByRole("tab", { name: /Foodie/ }).click();
+  await expect(page.locator("#work-title")).toHaveText("Foodie");
+  await expect(page.getByText("Open-source monorepo", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Source code/i })).toHaveAttribute(
+    "href",
+    "https://github.com/AryanRaj261/Foodie",
+  );
+});
