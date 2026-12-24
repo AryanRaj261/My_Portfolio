@@ -3,7 +3,7 @@ import { FiSearch, FiX } from "react-icons/fi";
 
 const destinations = [
   { label: "About and skills", href: "#about", keywords: "react javascript responsive ui python sql skills approach" },
-  { label: "Selected work", href: "#work", keywords: "projects portfolio case studies foodie ink gamily hungry tiger" },
+  { label: "Selected work", href: "#work", keywords: "projects portfolio foodie full stack nestjs nextjs" },
   { label: "Experience", href: "#experience", keywords: "highradius marketing salesforce credentials" },
   { label: "Contact", href: "#contact", keywords: "email linkedin github" },
   { label: "Download résumé", href: "/Resume.pdf", keywords: "resume cv pdf", download: true },

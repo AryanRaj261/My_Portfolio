@@ -60,7 +60,8 @@ function localReplyFor(message, email) {
     return {
       text: `${matchedProject.name} (${matchedProject.kind}): ${matchedProject.problem} Stack: ${matchedProject.stack.join(", ")}.`,
       action: { label: "View in selected work", href: "#work" },
-      followUps: ["What other projects exist?", "What is the main stack?", "How can I get in touch?"],
+      secondaryAction: matchedProject.repositoryUrl ? { label: "Source code", href: matchedProject.repositoryUrl, external: true } : undefined,
+      followUps: ["What is the main stack?", "What is his experience?", "How can I get in touch?"],
     };
   }
 
@@ -88,7 +89,7 @@ function localReplyFor(message, email) {
     return {
       text: "Aryan builds frontend UI work with clear information hierarchy, responsive layouts and purposeful motion—primarily in React, JavaScript, and modern CSS with 3D depth enhancements.",
       action: { label: "See approach", href: "#about" },
-      followUps: ["Tell me about Ink Creative Studio", "What is the main stack?", "How can I get in touch?"],
+      followUps: ["Tell me about Foodie", "What is the main stack?", "How can I get in touch?"],
     };
   }
 
@@ -110,12 +111,12 @@ function localReplyFor(message, email) {
     };
   }
 
-  if (/(project|work|case study|portfolio|gamily|hungry|ink|spotify|heart|food)/.test(q)) {
+  if (/(project|work|case study|portfolio|foodie|spotify|heart|food)/.test(q)) {
     return {
-      text: `Selected concepts include ${projects.map((p) => p.name).join(", ")}. Documented builds include ${documentedBuilds.map((b) => b.name).join(", ")}.`,
+      text: `Featured repository: ${projects.map((p) => p.name).join(", ")}. Documented builds include ${documentedBuilds.map((b) => b.name).join(", ")}.`,
       action: { label: "See selected work", href: "#work" },
       secondaryAction: { label: "Documented builds", href: "#builds" },
-      followUps: ["Tell me about Gamily", "Tell me about Spotify Clone", "What is the main stack?"],
+      followUps: ["Tell me about Foodie", "Tell me about Spotify Clone", "What is the main stack?"],
     };
   }
 

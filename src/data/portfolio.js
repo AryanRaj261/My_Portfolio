@@ -1,59 +1,8 @@
-import inkPreview from "../assets/img1.webp";
-import gamilyPreview from "../assets/img2.webp";
-import hungryTigerPreview from "../assets/img3.webp";
 import foodiePreview from "../assets/foodie.webp";
 
 export const projects = [
   {
     id: "01",
-    name: "Ink Creative Studio",
-    kind: "Independent interface concept",
-    image: inkPreview,
-    stack: ["Interface direction", "Responsive composition", "Motion studies"],
-    problem: "Explore how an editorial creative-agency homepage can communicate a distinct point of view in its first screen.",
-    contribution: "Visual direction, responsive component implementation and interaction styling for an independent interface exploration.",
-    outcomes: [
-      "Centred the agency message and primary call to action in the first view.",
-      "Used layered gradients and motion to create a distinctive visual rhythm.",
-      "Designed the navigation and composition to adapt across screen sizes.",
-    ],
-    repositoryUrl: null,
-    liveUrl: null,
-  },
-  {
-    id: "02",
-    name: "Gamily",
-    kind: "Independent product concept",
-    image: gamilyPreview,
-    stack: ["Product interface", "Responsive composition", "Interaction design"],
-    problem: "Explore a gaming-discovery landing experience that feels energetic while preserving a direct route to action.",
-    contribution: "Interface direction and reusable responsive frontend sections for an independent product concept.",
-    outcomes: [
-      "Created a landing experience with an immediate app call to action.",
-      "Balanced large typography with device imagery for quick scanning.",
-      "Adapted the composition for a consistent smaller-screen experience.",
-    ],
-    repositoryUrl: null,
-    liveUrl: null,
-  },
-  {
-    id: "03",
-    name: "Hungry Tiger",
-    kind: "Independent storefront concept",
-    image: hungryTigerPreview,
-    stack: ["Storefront interface", "Visual system", "Responsive composition"],
-    problem: "Explore a product-first storefront concept that keeps the featured item and buying journey visible.",
-    contribution: "Interface direction and frontend implementation of the landing-page sections for an independent concept.",
-    outcomes: [
-      "Designed a composition that keeps purchase and contact actions easy to find.",
-      "Used a warm, high-contrast palette to reinforce the food brand.",
-      "Created reusable navigation and call-to-action patterns for the storefront.",
-    ],
-    repositoryUrl: null,
-    liveUrl: null,
-  },
-  {
-    id: "04",
     name: "Foodie",
     kind: "Full-stack food delivery platform",
     badge: "Open-source monorepo",

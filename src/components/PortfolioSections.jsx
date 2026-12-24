@@ -125,11 +125,11 @@ export function PortfolioSections() {
       </section>
 
       <section id="work" className="work section" aria-labelledby="work-title">
-        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>Live repository & interface concepts · choose a project</span></Reveal>
+        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>{projects.length > 1 ? "Featured projects · choose a project" : "Featured repository · open source"}</span></Reveal>
         <Reveal className="project-stage">
-          <AnimatePresence mode="wait"><motion.div className="project-image" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 7%)", scale: 1.04, rotateY: -3 }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)", scale: 1, rotateY: 0 }} exit={reduceMotion ? {} : { opacity: 0, clipPath: "inset(0 7% 0 0)", scale: .98, rotateY: 3 }} style={{ transformPerspective: 1000 }} transition={{ duration: reduceMotion ? 0 : .72, ease: [0.16, 1, .3, 1] }}><img src={currentProject.image} alt={currentProject.name + " project preview"} /><span className="project-image__wash" /><span className="project-image__label">Selected interface / {currentProject.id}</span></motion.div></AnimatePresence>
+          <AnimatePresence mode="wait"><motion.div className="project-image" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 7%)", scale: 1.04, rotateY: -3 }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)", scale: 1, rotateY: 0 }} exit={reduceMotion ? {} : { opacity: 0, clipPath: "inset(0 7% 0 0)", scale: .98, rotateY: 3 }} style={{ transformPerspective: 1000 }} transition={{ duration: reduceMotion ? 0 : .72, ease: [0.16, 1, .3, 1] }}><img src={currentProject.image} alt={currentProject.name + " project preview"} /><span className="project-image__wash" /><span className="project-image__label">Selected work / {currentProject.id}</span></motion.div></AnimatePresence>
           <AnimatePresence mode="wait">
-          <motion.div id="project-panel" role="tabpanel" aria-labelledby={`project-tab-${activeProject}`} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
+          <motion.div id="project-panel" role={projects.length > 1 ? "tabpanel" : undefined} aria-labelledby={projects.length > 1 ? `project-tab-${activeProject}` : undefined} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
             <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span>{currentProject.badge ?? "Independent concept"}</span></div>
             <p>{currentProject.kind}</p>
             <h2 id="work-title">{currentProject.name}</h2>
@@ -150,9 +150,10 @@ export function PortfolioSections() {
             ) : <p className="project-availability">Visual concept only · public implementation links are not available.</p>}
           </motion.div>
           </AnimatePresence>
-          <div className="project-arrows"><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject - 1)} aria-label="Previous project">←</motion.button><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject + 1)} aria-label="Next project">→</motion.button></div>
+          {projects.length > 1 && <div className="project-arrows"><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject - 1)} aria-label="Previous project">←</motion.button><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject + 1)} aria-label="Next project">→</motion.button></div>}
         </Reveal>
-        <div className="project-tabs project-tabs--plates" role="tablist" aria-label="Selected interface concepts" aria-orientation="horizontal">
+        {projects.length > 1 && (
+        <div className="project-tabs project-tabs--plates" role="tablist" aria-label="Selected projects" aria-orientation="horizontal">
           {projects.map((project, index) => (
             <button key={project.id} id={`project-tab-${index}`} role="tab" aria-controls="project-panel" aria-selected={index === activeProject} tabIndex={index === activeProject ? 0 : -1} onKeyDown={(event) => handleProjectKeyDown(event, index)} onClick={() => selectProject(index)} className={index === activeProject ? "active" : ""}>
               <span className="project-tabs__plate" aria-hidden="true">{project.id}</span>
@@ -162,6 +163,7 @@ export function PortfolioSections() {
             </button>
           ))}
         </div>
+        )}
         <section className="portfolio-case" aria-labelledby="portfolio-case-title">
           <div className="portfolio-case__intro"><p className="eyebrow">Behind this site</p><h3 id="portfolio-case-title">The portfolio you’re viewing</h3><p>A responsive React portfolio built to make projects, experience, and contact details easy to explore.</p><div className="portfolio-case__links"><a className="line-link" href={`${siteUrl}/`} target="_blank" rel="noreferrer">View live portfolio <FiArrowDownRight aria-hidden="true" /></a><a className="line-link" href={portfolioRepository} target="_blank" rel="noreferrer">View source repository <FiArrowDownRight aria-hidden="true" /></a></div></div>
           <dl className="portfolio-case__details"><div><dt>Challenge</dt><dd>Present multiple projects clearly while keeping the site usable on desktop and mobile.</dd></div><div><dt>Approach</dt><dd>Combined React components, responsive layouts, keyboard-accessible project tabs, and an optional motion control.</dd></div><div><dt>Stack</dt><dd>React · JavaScript · CSS · Framer Motion · Vite</dd></div></dl>

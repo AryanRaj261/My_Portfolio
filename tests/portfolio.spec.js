@@ -12,25 +12,20 @@ test("keeps key headings and contact details within the viewport", async ({ page
   }
 });
 
-test("navigates to selected work and changes the active case study", async ({ page }) => {
+test("navigates to selected work and displays the Foodie repository", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   await expect(page.locator(".portfolio-nav__links a[href='#work']")).toHaveAttribute("href", "#work");
   await page.locator("#work").scrollIntoViewIfNeeded();
-  await expect(page.locator("#work-title")).toHaveText("Ink Creative Studio");
-
-  await page.getByRole("tab", { name: /Gamily/ }).click();
-  await expect(page.locator("#work-title")).toHaveText("Gamily");
-  await expect(page.getByText("Independent product concept", { exact: true })).toBeVisible();
-});
-
-test("supports keyboard selection between work case studies", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  await page.getByRole("tab", { name: /Ink Creative Studio/ }).press("ArrowRight");
-  await expect(page.locator("#work-title")).toHaveText("Gamily");
-  await expect(page.getByRole("tab", { name: /Gamily/ })).toBeFocused();
+  await expect(page.locator("#work-title")).toHaveText("Foodie");
+  await expect(page.getByText("Open-source monorepo", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Source code/i })).toHaveAttribute(
+    "href",
+    "https://github.com/AryanRaj261/Foodie",
+  );
+  await expect(page.locator(".project-tabs")).toHaveCount(0);
+  await expect(page.locator(".project-arrows")).toHaveCount(0);
 });
 
 test("shows the avatar without a video and respects reduced motion", async ({ page }) => {
@@ -220,17 +215,5 @@ test("matches AI assistant intents with word boundaries instead of substrings", 
   await input.fill("Can I find Aryan on linkedin?");
   await input.press("Enter");
   await expect(guide.getByText(/email Aryan directly/i)).toBeVisible();
-  await expect(guide.getByText(/Ink Creative Studio \(Independent/i)).toHaveCount(0);
-});
-
-test("connects the Foodie GitHub repository in the work section", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  await page.getByRole("tab", { name: /Foodie/ }).click();
-  await expect(page.locator("#work-title")).toHaveText("Foodie");
-  await expect(page.getByText("Open-source monorepo", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Source code/i })).toHaveAttribute(
-    "href",
-    "https://github.com/AryanRaj261/Foodie",
-  );
+  await expect(guide.getByText(/Foodie \(Full-stack/i)).toHaveCount(0);
 });
