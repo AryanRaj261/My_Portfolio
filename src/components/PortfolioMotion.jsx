@@ -276,7 +276,7 @@ export function PortfolioMotion() {
       bindTilt(".build-record__grid article", { maxTilt: 3.5, perspective: 1050, liftZ: 12 });
       bindTilt(".craft-grid article", { maxTilt: 3, perspective: 950, liftZ: 8 });
       bindTilt(".portfolio-case, .experience-detail", { maxTilt: 1.6, perspective: 1300, liftZ: 0 });
-      bindTilt(".project-stage", { maxTilt: 1.4, perspective: 1400, innerParallax: true });
+      bindTilt(".project-stage", { maxTilt: 1.6, perspective: 1400, innerParallax: false });
 
       // Magnetic spring pull on key CTAs and interactive buttons
       document.querySelectorAll(".hero-actions a, .project-arrows button, .contact-link, .copy-email-btn, .back-to-top, .portfolio-chat__launcher").forEach((element) => {

@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { FiArrowDownRight, FiArrowUp, FiCheck, FiCopy, FiDownload, FiMail, FiPause, FiPlay } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiDownload, FiMail, FiPause, FiPlay } from "react-icons/fi";
 import portrait from "../assets/avatar.webp";
 import { PortfolioChatbot } from "./PortfolioChatbot";
 import { PortfolioNav } from "./PortfolioNav";
+import { ProjectActionModal } from "./ProjectActionModal";
 import { SceneErrorBoundary } from "./SceneErrorBoundary";
 import { ScrollRail } from "./ScrollRail";
 import { LiveClock } from "./LiveClock";
@@ -39,6 +40,7 @@ function Reveal({ children, className = "", delay = 0 }) {
 
 export function PortfolioSections() {
   const [activeProject, setActiveProject] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
   const [motionPaused, setMotionPaused] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -125,33 +127,60 @@ export function PortfolioSections() {
       </section>
 
       <section id="work" className="work section" aria-labelledby="work-title">
-        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>{projects.length > 1 ? "Featured projects · choose a project" : "Featured repository · open source"}</span></Reveal>
-        <Reveal className="project-stage">
-          <AnimatePresence mode="wait"><motion.div className="project-image" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 7%)", scale: 1.04, rotateY: -3 }} animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)", scale: 1, rotateY: 0 }} exit={reduceMotion ? {} : { opacity: 0, clipPath: "inset(0 7% 0 0)", scale: .98, rotateY: 3 }} style={{ transformPerspective: 1000 }} transition={{ duration: reduceMotion ? 0 : .72, ease: [0.16, 1, .3, 1] }}><img src={currentProject.image} alt={currentProject.name + " project preview"} /><span className="project-image__wash" /><span className="project-image__label">Selected work / {currentProject.id}</span></motion.div></AnimatePresence>
-          <AnimatePresence mode="wait">
-          <motion.div id="project-panel" role={projects.length > 1 ? "tabpanel" : undefined} aria-labelledby={projects.length > 1 ? `project-tab-${activeProject}` : undefined} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
-            <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span>{currentProject.badge ?? "Independent concept"}</span></div>
-            <p>{currentProject.kind}</p>
-            <h2 id="work-title">{currentProject.name}</h2>
-            <div className="project-rule" />
-            <dl className="case-study">
-              <div><dt>Brief</dt><dd>{currentProject.problem}</dd></div>
-              <div><dt>Contribution</dt><dd>{currentProject.contribution}</dd></div>
-              <div><dt>Stack</dt><dd>{currentProject.stack.join(" · ")}</dd></div>
-            </dl>
-            <ul className="case-study__outcomes" aria-label={currentProject.name + " outcomes"}>
-              {currentProject.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
-            </ul>
-            {(currentProject.liveUrl || currentProject.repositoryUrl) ? (
-              <div className="project-links">
-                {currentProject.liveUrl && <a href={currentProject.liveUrl} target="_blank" rel="noreferrer" className="line-link">Live site <FiArrowDownRight /></a>}
-                {currentProject.repositoryUrl && <a href={currentProject.repositoryUrl} target="_blank" rel="noreferrer" className="line-link">Source code <FiArrowDownRight /></a>}
-              </div>
-            ) : <p className="project-availability">Visual concept only · public implementation links are not available.</p>}
-          </motion.div>
-          </AnimatePresence>
-          {projects.length > 1 && <div className="project-arrows"><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject - 1)} aria-label="Previous project">←</motion.button><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject + 1)} aria-label="Next project">→</motion.button></div>}
+        <Reveal className="section-heading"><p className="eyebrow">02 / Selected work</p><span>{projects.length > 1 ? "Featured projects · choose a project" : "Featured repository · click tile for options"}</span></Reveal>
+        <Reveal className="project-stage-wrap">
+          <div
+            className="project-stage"
+            role="button"
+            tabIndex={0}
+            aria-label={`Open ${currentProject.name} options`}
+            onClick={(event) => {
+              if (event.target.closest("a, button")) return;
+              setModalOpen(true);
+            }}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setModalOpen(true);
+              }
+            }}
+          >
+            <div className="project-stage-inner">
+              <AnimatePresence mode="wait">
+                <motion.div className="project-image" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, scale: 0.99 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}>
+                  <div className="project-image__frame">
+                    <img src={currentProject.image} alt={currentProject.name + " project preview"} decoding="async" />
+                    <span className="project-image__wash" />
+                  </div>
+                  <span className="project-image__label">Selected work / {currentProject.id}</span>
+                  <span className="project-image__hint" aria-hidden="true">Explore options <FiArrowUpRight /></span>
+                </motion.div>
+              </AnimatePresence>
+              <AnimatePresence mode="wait">
+              <motion.div id="project-panel" role={projects.length > 1 ? "tabpanel" : undefined} aria-labelledby={projects.length > 1 ? `project-tab-${activeProject}` : undefined} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
+                <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span className="project-badge-live"><i aria-hidden="true" />{currentProject.badge ?? "Independent concept"}</span></div>
+                <p>{currentProject.kind}</p>
+                <h2 id="work-title">{currentProject.name}</h2>
+                <div className="project-rule" />
+                <dl className="case-study">
+                  <div><dt>Brief</dt><dd>{currentProject.problem}</dd></div>
+                  <div><dt>Contribution</dt><dd>{currentProject.contribution}</dd></div>
+                  <div><dt>Stack</dt><dd className="project-stack-pills">{currentProject.stack.map((tech) => <span key={tech}>{tech}</span>)}</dd></div>
+                </dl>
+                <ul className="case-study__outcomes" aria-label={currentProject.name + " outcomes"}>
+                  {currentProject.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+                </ul>
+                <button type="button" className="project-open-cta" onClick={() => setModalOpen(true)}>
+                  Open project options <FiArrowUpRight aria-hidden="true" />
+                </button>
+              </motion.div>
+              </AnimatePresence>
+              {projects.length > 1 && <div className="project-arrows"><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject - 1)} aria-label="Previous project">←</motion.button><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject + 1)} aria-label="Next project">→</motion.button></div>}
+            </div>
+          </div>
         </Reveal>
+        <ProjectActionModal project={currentProject} open={modalOpen} onClose={() => setModalOpen(false)} />
         {projects.length > 1 && (
         <div className="project-tabs project-tabs--plates" role="tablist" aria-label="Selected projects" aria-orientation="horizontal">
           {projects.map((project, index) => (

@@ -12,7 +12,7 @@ test("keeps key headings and contact details within the viewport", async ({ page
   }
 });
 
-test("navigates to selected work and displays the Foodie repository", async ({ page }) => {
+test("navigates to selected work and opens the two-option Foodie modal", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ reducedMotion: "reduce" });
 
@@ -20,12 +20,19 @@ test("navigates to selected work and displays the Foodie repository", async ({ p
   await page.locator("#work").scrollIntoViewIfNeeded();
   await expect(page.locator("#work-title")).toHaveText("Foodie");
   await expect(page.getByText("Open-source monorepo", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Source code/i })).toHaveAttribute(
+  await expect(page.locator(".project-tabs")).toHaveCount(0);
+  await expect(page.locator(".project-arrows")).toHaveCount(0);
+
+  await page.locator(".project-stage").click();
+  const dialog = page.getByRole("dialog", { name: "Open Foodie" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /GitHub Repository/i })).toHaveAttribute(
     "href",
     "https://github.com/AryanRaj261/Foodie",
   );
-  await expect(page.locator(".project-tabs")).toHaveCount(0);
-  await expect(page.locator(".project-arrows")).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: /Full Working Website/i })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
 });
 
 test("shows the avatar without a video and respects reduced motion", async ({ page }) => {
