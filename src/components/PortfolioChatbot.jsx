@@ -59,7 +59,9 @@ function localReplyFor(message, email) {
   if (matchedProject) {
     return {
       text: `${matchedProject.name} (${matchedProject.kind}): ${matchedProject.problem} Stack: ${matchedProject.stack.join(", ")}.`,
-      action: { label: "View in selected work", href: "#work" },
+      action: matchedProject.liveUrl
+        ? { label: "Live website", href: matchedProject.liveUrl, external: true }
+        : { label: "View in selected work", href: "#work" },
       secondaryAction: matchedProject.repositoryUrl ? { label: "Source code", href: matchedProject.repositoryUrl, external: true } : undefined,
       followUps: ["What is the main stack?", "What is his experience?", "How can I get in touch?"],
     };

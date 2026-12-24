@@ -30,7 +30,10 @@ test("navigates to selected work and opens the two-option Foodie modal", async (
     "href",
     "https://github.com/AryanRaj261/Foodie",
   );
-  await expect(dialog.getByRole("button", { name: /Full Working Website/i })).toBeDisabled();
+  await expect(dialog.getByRole("link", { name: /Full Working Website/i })).toHaveAttribute(
+    "href",
+    "https://foodie-steel-theta.vercel.app/",
+  );
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });

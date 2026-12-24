@@ -16,7 +16,7 @@ export const projects = [
       "Added an AI concierge endpoint with rule-based cold-start recommendations and policy-grounded support.",
     ],
     repositoryUrl: "https://github.com/AryanRaj261/Foodie",
-    liveUrl: null,
+    liveUrl: "https://foodie-steel-theta.vercel.app/",
   },
 ];
 
