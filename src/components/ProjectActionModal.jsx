@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import { FiArrowUpRight, FiGlobe, FiX } from "react-icons/fi";
@@ -27,7 +28,9 @@ export function ProjectActionModal({ project, open, onClose }) {
     };
   }, [open, onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && project && (
         <motion.div
@@ -134,6 +137,7 @@ export function ProjectActionModal({ project, open, onClose }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

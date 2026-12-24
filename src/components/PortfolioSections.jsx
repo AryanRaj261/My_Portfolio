@@ -152,28 +152,33 @@ export function PortfolioSections() {
                   <div className="project-image__frame">
                     <img src={currentProject.image} alt={currentProject.name + " project preview"} decoding="async" />
                     <span className="project-image__wash" />
+                    <span className="project-image__label">Selected work / {currentProject.id}</span>
+                    <span className="project-image__hint" aria-hidden="true">Explore options <FiArrowUpRight /></span>
                   </div>
-                  <span className="project-image__label">Selected work / {currentProject.id}</span>
-                  <span className="project-image__hint" aria-hidden="true">Explore options <FiArrowUpRight /></span>
                 </motion.div>
               </AnimatePresence>
               <AnimatePresence mode="wait">
               <motion.div id="project-panel" role={projects.length > 1 ? "tabpanel" : undefined} aria-labelledby={projects.length > 1 ? `project-tab-${activeProject}` : undefined} className="project-content" key={currentProject.id} initial={reduceMotion ? false : { opacity: 0, y: 20, rotateX: -4 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={reduceMotion ? {} : { opacity: 0, y: -14, rotateX: 3 }} style={{ transformPerspective: 900 }} transition={{ duration: .42, ease: [0.16, 1, .3, 1] }}>
-                <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span className="project-badge-live"><i aria-hidden="true" />{currentProject.badge ?? "Independent concept"}</span></div>
-                <p>{currentProject.kind}</p>
-                <h2 id="work-title">{currentProject.name}</h2>
-                <div className="project-rule" />
-                <dl className="case-study">
-                  <div><dt>Brief</dt><dd>{currentProject.problem}</dd></div>
-                  <div><dt>Contribution</dt><dd>{currentProject.contribution}</dd></div>
-                  <div><dt>Stack</dt><dd className="project-stack-pills">{currentProject.stack.map((tech) => <span key={tech}>{tech}</span>)}</dd></div>
-                </dl>
-                <ul className="case-study__outcomes" aria-label={currentProject.name + " outcomes"}>
-                  {currentProject.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
-                </ul>
-                <button type="button" className="project-open-cta" onClick={() => setModalOpen(true)}>
-                  Open project options <FiArrowUpRight aria-hidden="true" />
-                </button>
+                <div className="project-content__head">
+                  <div className="project-index"><span>{currentProject.id} / {String(projects.length).padStart(2, "0")}</span><span className="project-badge-live"><i aria-hidden="true" />{currentProject.badge ?? "Independent concept"}</span></div>
+                  <p className="project-content__kind">{currentProject.kind}</p>
+                  <h2 id="work-title">{currentProject.name}</h2>
+                  <div className="project-stack-pills" aria-label={currentProject.name + " stack"}>
+                    {currentProject.stack.map((tech) => <span key={tech}>{tech}</span>)}
+                  </div>
+                  <button type="button" className="project-open-cta" onClick={() => setModalOpen(true)}>
+                    Open project options <FiArrowUpRight aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="project-content__meta">
+                  <dl className="case-study">
+                    <div><dt>Brief</dt><dd>{currentProject.problem}</dd></div>
+                    <div><dt>Contribution</dt><dd>{currentProject.contribution}</dd></div>
+                  </dl>
+                  <ul className="case-study__outcomes" aria-label={currentProject.name + " outcomes"}>
+                    {currentProject.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+                  </ul>
+                </div>
               </motion.div>
               </AnimatePresence>
               {projects.length > 1 && <div className="project-arrows"><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject - 1)} aria-label="Previous project">←</motion.button><motion.button whileTap={reduceMotion ? undefined : { scale: 0.92 }} onClick={() => selectProject(activeProject + 1)} aria-label="Next project">→</motion.button></div>}
