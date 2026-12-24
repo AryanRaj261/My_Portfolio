@@ -209,6 +209,73 @@ html[data-theme="light"] .cursor-fx__ring[data-hover="true"] {
   100% { transform: translateX(360%); }
 }
 
+/* Adaptive scrolled navbar contrast for both dark & light themes */
+.portfolio-nav[data-scrolled="true"] {
+  background: rgba(14, 22, 21, .88) !important;
+  border-color: rgba(196, 228, 210, .2) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] {
+  background: rgba(248, 252, 249, .9) !important;
+  border-color: rgba(64, 106, 88, .22) !important;
+  box-shadow: 0 12px 32px rgba(34, 62, 48, .12) !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__brand,
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__menu,
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__command {
+  color: #192b24 !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__brand span {
+  color: #3d6f59 !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__links a,
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__availability {
+  color: #3b5349 !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__links a:hover,
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__links a[aria-current="page"] {
+  color: #11221b !important;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__command {
+  background: rgba(64, 106, 88, .08);
+  border-color: rgba(64, 106, 88, .22);
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__command kbd {
+  color: #2f5143;
+  border-color: rgba(64, 106, 88, .25);
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .portfolio-nav__progress {
+  background: #2f684e;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .theme-toggle__track {
+  border-color: rgba(64, 106, 88, .24);
+  background: linear-gradient(135deg, #fff, #e0ece5);
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .theme-toggle__sun {
+  color: #b46a24;
+}
+html[data-theme="light"] .portfolio-nav[data-scrolled="true"] .theme-toggle__moon {
+  color: #466156 !important;
+}
+
+/* Keep hero pause button & scroll indicator clear of the AI Assistant pill */
+.hero-motion-control {
+  right: clamp(20px, 2.6vw, 34px) !important;
+  bottom: 108px !important;
+}
+.hero-bottom {
+  padding-right: 178px;
+}
+@media (max-width: 700px) {
+  .hero-motion-control {
+    right: 16px !important;
+    bottom: 86px !important;
+  }
+  .hero-bottom {
+    padding-right: 76px;
+  }
+}
+
 /* Hide custom cursor on touch/coarse devices and reduced motion */
 @media (hover: none), (pointer: coarse), (max-width: 800px) {
   .cursor-fx { display: none; }

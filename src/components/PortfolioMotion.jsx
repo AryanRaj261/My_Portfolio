@@ -45,11 +45,13 @@ export function PortfolioMotion() {
           ease: "none",
           scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
         });
-        gsap.to(".hero-sculpture", {
-          yPercent: -12,
-          ease: "none",
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-        });
+        if (document.querySelector(".hero-sculpture")) {
+          gsap.to(".hero-sculpture", {
+            yPercent: -12,
+            ease: "none",
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+          });
+        }
         gsap.to(".hero-copy", {
           yPercent: -8,
           opacity: 0.35,

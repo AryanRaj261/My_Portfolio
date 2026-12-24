@@ -76,20 +76,40 @@ export function PortfolioSections() {
   }, []);
 
   useEffect(() => {
-    const sections = ["top", "about", "work", "builds", "experience", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (current) setActiveSection(current.target.id);
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: [0.15, 0.4, 0.7] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const ids = ["top", "about", "work", "builds", "experience", "contact"];
+    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    let raf = 0;
+
+    const updateActive = () => {
+      raf = 0;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 60) {
+        setActiveSection("contact");
+        return;
+      }
+      const probe = window.innerHeight * 0.35;
+      let current = elements[0]?.id ?? "top";
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= probe) {
+          current = el.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (

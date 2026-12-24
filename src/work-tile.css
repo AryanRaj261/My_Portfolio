@@ -564,7 +564,7 @@ html[data-theme="light"] .project-modal__pill {
 @media (max-width: 540px) {
   .project-image { padding: 12px; }
   .project-image__frame { border-radius: 10px; }
-  .project-image__label { left: 10px !important; bottom: 10px !important; padding: 5px 9px; font-size: 9px; }
+  .project-image__label,
   .project-image__hint { display: none; }
   .project-content { padding: 24px 18px !important; }
   .project-modal { padding: 24px 18px; }

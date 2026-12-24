@@ -7,8 +7,16 @@ import { CommandPalette } from "./CommandPalette";
 
 export function PortfolioNav({ activeSection, navItems, scrollProgress }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [theme, setTheme] = useTheme();
   const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.65);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -32,7 +40,7 @@ export function PortfolioNav({ activeSection, navItems, scrollProgress }) {
 
   return (
     <>
-      <header className="portfolio-nav">
+      <header className="portfolio-nav" data-scrolled={scrolled ? "true" : "false"}>
         <a className="portfolio-nav__brand" href="#top" aria-label="Aryan Raj home">AR<span>·</span>RJ</a>
         <nav className="portfolio-nav__links" aria-label="Portfolio navigation">
           {navItems.map(([label, id]) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? "page" : undefined}>{label}</a>)}
