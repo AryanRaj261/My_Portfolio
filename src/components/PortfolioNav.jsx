@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FiDownload, FiMail, FiMenu, FiX } from "react-icons/fi";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./useTheme";
 import { CommandPalette } from "./CommandPalette";
+import { contactEmail, githubProfile, linkedInProfile } from "../data/portfolio";
 
 export function PortfolioNav({ activeSection, navItems, scrollProgress }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,7 +59,18 @@ export function PortfolioNav({ activeSection, navItems, scrollProgress }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.nav id="mobile-navigation" className="portfolio-nav__sheet" initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} exit={{ clipPath: "inset(100% 0 0 0)" }} transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }} aria-label="Mobile navigation">
-            {navItems.map(([label, id], index) => <a onClick={() => setMenuOpen(false)} key={id} href={`#${id}`}><small>0{index + 1}</small>{label}</a>)}
+            <div className="portfolio-nav__sheet-links">
+              {navItems.map(([label, id], index) => <a onClick={() => setMenuOpen(false)} key={id} href={`#${id}`}><small>0{index + 1}</small>{label}</a>)}
+            </div>
+            <div className="portfolio-nav__sheet-footer">
+              <p className="portfolio-nav__sheet-status"><i aria-hidden="true" /> Open to frontend roles &amp; collaborations</p>
+              <div className="portfolio-nav__sheet-actions">
+                <a href="/Resume.pdf" download onClick={() => setMenuOpen(false)}><FiDownload aria-hidden="true" /> Résumé</a>
+                <a href={`mailto:${contactEmail}`} onClick={() => setMenuOpen(false)}><FiMail aria-hidden="true" /> Email</a>
+                <a href={githubProfile} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}><FaGithub aria-hidden="true" /> GitHub</a>
+                <a href={linkedInProfile} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}><FaLinkedinIn aria-hidden="true" /> LinkedIn</a>
+              </div>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

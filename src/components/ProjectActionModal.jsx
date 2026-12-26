@@ -67,7 +67,23 @@ export function ProjectActionModal({ project, open, onClose }) {
 
             <p className="eyebrow">{project.badge ?? "Featured project"}</p>
             <h3 id="project-modal-title">Open {project.name}</h3>
-            <p className="project-modal__subtitle">Choose where you want to explore this project.</p>
+            <p className="project-modal__subtitle">{project.kind}</p>
+
+            {Array.isArray(project.stack) && project.stack.length > 0 && (
+              <div className="project-modal__stack" aria-label={`${project.name} stack`}>
+                {project.stack.map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
+            )}
+
+            {Array.isArray(project.outcomes) && project.outcomes.length > 0 && (
+              <ul className="project-modal__highlights" aria-label={`${project.name} highlights`}>
+                {project.outcomes.slice(0, 2).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
 
             <div className="project-modal__options">
               {project.repositoryUrl ? (
@@ -83,7 +99,7 @@ export function ProjectActionModal({ project, open, onClose }) {
                   </span>
                   <span className="project-modal__copy">
                     <strong>GitHub Repository</strong>
-                    <small>Inspect the monorepo, architecture docs &amp; source code</small>
+                    <small>Inspect the repository, architecture docs &amp; source code</small>
                   </span>
                   <FiArrowUpRight className="project-modal__arrow" aria-hidden="true" />
                 </a>

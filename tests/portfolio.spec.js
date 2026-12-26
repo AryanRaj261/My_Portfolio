@@ -12,7 +12,7 @@ test("keeps key headings and contact details within the viewport", async ({ page
   }
 });
 
-test("navigates to selected work and opens the two-option Foodie modal", async ({ page }) => {
+test("navigates selected work projects and opens their GitHub and live modals", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ reducedMotion: "reduce" });
 
@@ -20,22 +20,38 @@ test("navigates to selected work and opens the two-option Foodie modal", async (
   await page.locator("#work").scrollIntoViewIfNeeded();
   await expect(page.locator("#work-title")).toHaveText("Foodie");
   await expect(page.getByText("Open-source monorepo", { exact: true })).toBeVisible();
-  await expect(page.locator(".project-tabs")).toHaveCount(0);
-  await expect(page.locator(".project-arrows")).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: /Foodie/i })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /CardioAssist/i })).toHaveAttribute("aria-selected", "false");
 
   await page.locator(".project-stage").click();
-  const dialog = page.getByRole("dialog", { name: "Open Foodie" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: /GitHub Repository/i })).toHaveAttribute(
+  const foodieDialog = page.getByRole("dialog", { name: "Open Foodie" });
+  await expect(foodieDialog).toBeVisible();
+  await expect(foodieDialog.getByRole("link", { name: /GitHub Repository/i })).toHaveAttribute(
     "href",
     "https://github.com/AryanRaj261/Foodie",
   );
-  await expect(dialog.getByRole("link", { name: /Full Working Website/i })).toHaveAttribute(
+  await expect(foodieDialog.getByRole("link", { name: /Full Working Website/i })).toHaveAttribute(
     "href",
     "https://foodie-steel-theta.vercel.app/",
   );
   await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
+  await expect(foodieDialog).not.toBeVisible();
+
+  await page.getByRole("tab", { name: /CardioAssist/i }).click();
+  await expect(page.locator("#work-title")).toHaveText("CardioAssist");
+  await page.locator(".project-stage").click();
+  const cardioDialog = page.getByRole("dialog", { name: "Open CardioAssist" });
+  await expect(cardioDialog).toBeVisible();
+  await expect(cardioDialog.getByRole("link", { name: /GitHub Repository/i })).toHaveAttribute(
+    "href",
+    "https://github.com/AryanRaj261/CardioAssist",
+  );
+  await expect(cardioDialog.getByRole("link", { name: /Full Working Website/i })).toHaveAttribute(
+    "href",
+    "https://cardioassist-mu.vercel.app/",
+  );
+  await page.keyboard.press("Escape");
+  await expect(cardioDialog).not.toBeVisible();
 });
 
 test("shows the avatar without a video and respects reduced motion", async ({ page }) => {
@@ -191,7 +207,7 @@ test("makes the résumé and portfolio case study easy to reach", async ({ page 
   await expect(page.locator(".hero-quick-info a")).toHaveAttribute("href", "/Resume.pdf");
   await expect(page.getByRole("heading", { name: "The portfolio you’re viewing" })).toBeAttached();
   await expect(page.getByRole("link", { name: "View source repository" })).toHaveAttribute("href", /github\.com\/AryanRaj261\/My_Portfolio/);
-  await expect(page.getByRole("heading", { name: "Marketing Intern" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "CRM Intern" })).toBeAttached();
 });
 
 test("copies the email address and shows confirmation feedback", async ({ page, context }) => {

@@ -148,7 +148,71 @@ export function PortfolioMotion() {
           });
         });
 
-        // Subtle ambient scroll scrub on contact horizon grid
+        // Subtle ambient scroll scrub on about, work & contact 3D depth layers
+        const aboutWatermark = document.querySelector(".about-depth-watermark");
+        if (aboutWatermark) {
+          gsap.fromTo(
+            aboutWatermark,
+            { xPercent: -44, yPercent: -50 },
+            {
+              xPercent: -56,
+              yPercent: -50,
+              ease: "none",
+              scrollTrigger: { trigger: "#about", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+        const workDepthLayer = document.querySelector(".work-depth-layer");
+        if (workDepthLayer) {
+          gsap.fromTo(
+            workDepthLayer,
+            { yPercent: -5 },
+            {
+              yPercent: 7,
+              ease: "none",
+              scrollTrigger: { trigger: "#work", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+        const workWatermark = document.querySelector(".work-depth-watermark");
+        if (workWatermark) {
+          gsap.fromTo(
+            workWatermark,
+            { xPercent: -58, yPercent: -50 },
+            {
+              xPercent: -42,
+              yPercent: -50,
+              ease: "none",
+              scrollTrigger: { trigger: "#work", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+        const buildsWatermark = document.querySelector(".section-depth-watermark--builds");
+        if (buildsWatermark) {
+          gsap.fromTo(
+            buildsWatermark,
+            { xPercent: -45, yPercent: -50 },
+            {
+              xPercent: -55,
+              yPercent: -50,
+              ease: "none",
+              scrollTrigger: { trigger: "#builds", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+        const expWatermark = document.querySelector(".section-depth-watermark--exp");
+        if (expWatermark) {
+          gsap.fromTo(
+            expWatermark,
+            { xPercent: -56, yPercent: -50 },
+            {
+              xPercent: -44,
+              yPercent: -50,
+              ease: "none",
+              scrollTrigger: { trigger: "#experience", start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
         const contactGrid = document.querySelector(".contact-depth-grid");
         if (contactGrid) {
           gsap.fromTo(
@@ -274,11 +338,66 @@ export function PortfolioMotion() {
         });
       };
 
-      bindTilt(".project-tabs--plates button", { maxTilt: 4.5, perspective: 900, liftZ: 10 });
+      bindTilt(".project-tabs--plates button", { maxTilt: 6, perspective: 850, liftZ: 14 });
       bindTilt(".build-record__grid article", { maxTilt: 3.5, perspective: 1050, liftZ: 12 });
       bindTilt(".craft-grid article", { maxTilt: 3, perspective: 950, liftZ: 8 });
-      bindTilt(".portfolio-case, .experience-detail", { maxTilt: 1.6, perspective: 1300, liftZ: 0 });
-      bindTilt(".project-stage", { maxTilt: 1.6, perspective: 1400, innerParallax: false });
+      bindTilt(".portfolio-case, .experience-detail", { maxTilt: 2.2, perspective: 1250, liftZ: 6 });
+
+      // Multi-plane 3D showroom rig for the flagship Work tile
+      const workStage = document.querySelector(".project-stage");
+      if (workStage) {
+        const preview3d = workStage.querySelector(".project-image__3d");
+        const hud = workStage.querySelector(".project-image__hud");
+        const stageRotX = gsap.quickTo(workStage, "rotationX", { duration: 0.42, ease: "power3.out" });
+        const stageRotY = gsap.quickTo(workStage, "rotationY", { duration: 0.42, ease: "power3.out" });
+        const previewX = preview3d ? gsap.quickTo(preview3d, "x", { duration: 0.48, ease: "power2.out" }) : null;
+        const previewY = preview3d ? gsap.quickTo(preview3d, "y", { duration: 0.48, ease: "power2.out" }) : null;
+        const hudX = hud ? gsap.quickTo(hud, "x", { duration: 0.36, ease: "power2.out" }) : null;
+        const hudY = hud ? gsap.quickTo(hud, "y", { duration: 0.36, ease: "power2.out" }) : null;
+
+        const onWorkMove = (event) => {
+          const bounds = workStage.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          workStage.style.setProperty("--spot-x", `${(x + 0.5) * 100}%`);
+          workStage.style.setProperty("--spot-y", `${(y + 0.5) * 100}%`);
+          workStage.style.setProperty("--glare-opacity", "1");
+          gsap.set(workStage, { transformPerspective: 1150, transformOrigin: "center center" });
+          stageRotY(x * 7.5);
+          stageRotX(-y * 5.2);
+          previewX?.(x * -12);
+          previewY?.(y * -8);
+          hudX?.(x * 16);
+          hudY?.(y * 10);
+        };
+        const onWorkLeave = () => {
+          workStage.style.setProperty("--glare-opacity", "0");
+          stageRotX(0);
+          stageRotY(0);
+          previewX?.(0);
+          previewY?.(0);
+          hudX?.(0);
+          hudY?.(0);
+        };
+
+        workStage.addEventListener("pointermove", onWorkMove, { passive: true });
+        workStage.addEventListener("pointerleave", onWorkLeave, { passive: true });
+        bindings.push(() => {
+          workStage.removeEventListener("pointermove", onWorkMove);
+          workStage.removeEventListener("pointerleave", onWorkLeave);
+          workStage.style.removeProperty("--glare-opacity");
+          gsap.killTweensOf(workStage);
+          gsap.set(workStage, { clearProps: "transform" });
+          if (preview3d) {
+            gsap.killTweensOf(preview3d);
+            gsap.set(preview3d, { clearProps: "transform" });
+          }
+          if (hud) {
+            gsap.killTweensOf(hud);
+            gsap.set(hud, { clearProps: "transform" });
+          }
+        });
+      }
 
       // Magnetic spring pull on key CTAs and interactive buttons
       document.querySelectorAll(".hero-actions a, .project-arrows button, .contact-link, .copy-email-btn, .back-to-top, .portfolio-chat__launcher").forEach((element) => {

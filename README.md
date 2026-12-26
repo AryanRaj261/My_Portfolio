@@ -7,10 +7,12 @@ Project documentation lives in [`docs/`](docs/), starting with its [documentatio
 ## Key Features
 
 - Responsive dark and light themes with `Space Grotesk`, `Plus Jakarta Sans`, and `JetBrains Mono` typography.
-- Interactive Three.js 3D hero sculpture, 3D-projected contact particle field, and error-boundary fallback (`SceneErrorBoundary`).
-- GSAP ScrollTrigger parallax, perspective card tilt with cursor glare, magnetic CTAs, and desktop `ScrollRail` telemetry.
-- Command palette (`⌘K` / `Ctrl+K`), one-click email copy, live IST clock, and full `prefers-reduced-motion` + pause support.
-- Bottom-right AI Assistant powered by `src/data/portfolio.js` (with optional `VITE_AI_CHAT_ENDPOINT` backend support).
+- Asymmetric Split Showroom Work section featuring **Foodie** and **CardioAssist** in browser-window mockups with a 2-column bento breakdown, top segmented switcher, `Auto` / `Play` slide deck, touch swipe, and 3D multi-plane curtain-swing transitions.
+- Rich project options modal displaying stack pills, key highlights, GitHub repository links, and live Vercel URLs.
+- Interactive Three.js 3D hero sculpture, 3D-projected contact particle field, parallax section watermarks, and error-boundary fallback (`SceneErrorBoundary`).
+- Upgraded Command Palette (`⌘K` / `Ctrl+K`) with grouped navigation, direct project links, one-click email copy with floating toast confirmation, and full keyboard navigation (`↑`/`↓`, `Enter`, `Esc`).
+- Mobile navigation sheet with live availability indicator and quick-action buttons (`Résumé`, `Email`, `GitHub`, `LinkedIn`).
+- Desktop `ScrollRail` telemetry, live IST clock, full `prefers-reduced-motion` + pause support, and bottom-right AI Assistant powered by `src/data/portfolio.js` (with optional `VITE_AI_CHAT_ENDPOINT` backend support).
 
 ## Run locally
 

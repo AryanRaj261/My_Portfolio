@@ -4,12 +4,17 @@ import { RiSparkling2Fill } from "react-icons/ri";
 import { useEffect, useRef, useState } from "react";
 import { copyToClipboard } from "../lib/clipboard";
 import {
+  contactPhone,
+  contactPhoneHref,
   credentials,
   documentedBuilds,
+  education,
+  experience,
   githubProfile,
   linkedInProfile,
   portfolioRepository,
   projects,
+  technicalSkills,
 } from "../data/portfolio";
 
 const initialPrompts = [
@@ -57,8 +62,9 @@ function localReplyFor(message, email) {
     return matchesWord(q, firstWord) || q.includes(p.name.toLowerCase());
   });
   if (matchedProject) {
+    const highlight = matchedProject.outcomes?.[0] ? ` Highlight: ${matchedProject.outcomes[0]}` : "";
     return {
-      text: `${matchedProject.name} (${matchedProject.kind}): ${matchedProject.problem} Stack: ${matchedProject.stack.join(", ")}.`,
+      text: `${matchedProject.name} (${matchedProject.kind}): ${matchedProject.problem} Stack: ${matchedProject.stack.join(", ")}.${highlight}`,
       action: matchedProject.liveUrl
         ? { label: "Live website", href: matchedProject.liveUrl, external: true }
         : { label: "View in selected work", href: "#work" },
@@ -91,16 +97,16 @@ function localReplyFor(message, email) {
     return {
       text: "Aryan builds frontend UI work with clear information hierarchy, responsive layouts and purposeful motion—primarily in React, JavaScript, and modern CSS with 3D depth enhancements.",
       action: { label: "See approach", href: "#about" },
-      followUps: ["Tell me about Foodie", "What is the main stack?", "How can I get in touch?"],
+      followUps: ["Tell me about CardioAssist", "What is the main stack?", "How can I get in touch?"],
     };
   }
 
-  if (/(contact|email|linkedin|hire|reach|touch|available|role|job)/.test(q)) {
+  if (/(contact|email|phone|call|number|linkedin|hire|reach|touch|available|role|job)/.test(q)) {
     return {
-      text: `You can email Aryan directly at ${email} or connect on LinkedIn. He’s open to frontend developer roles, collaborations, and project conversations.`,
+      text: `You can email Aryan directly at ${email}, call ${contactPhone}, or connect on LinkedIn. He’s open to frontend developer roles, collaborations, and project conversations.`,
       action: { label: "Email Aryan", href: `mailto:${email}` },
-      secondaryAction: { label: "LinkedIn", href: linkedInProfile, external: true },
-      followUps: ["Download résumé", "View GitHub", "What does Aryan build?"],
+      secondaryAction: { label: `Call ${contactPhone}`, href: contactPhoneHref },
+      followUps: ["Download résumé", "View GitHub", "What is his education?"],
     };
   }
 
@@ -113,18 +119,18 @@ function localReplyFor(message, email) {
     };
   }
 
-  if (/(project|work|case study|portfolio|foodie|spotify|heart|food)/.test(q)) {
+  if (/(project|work|case study|portfolio|foodie|cardioassist|spotify|heart|food)/.test(q)) {
     return {
-      text: `Featured repository: ${projects.map((p) => p.name).join(", ")}. Documented builds include ${documentedBuilds.map((b) => b.name).join(", ")}.`,
+      text: `Featured ${projects.length > 1 ? "repositories" : "repository"}: ${projects.map((p) => p.name).join(", ")}. Documented builds include ${documentedBuilds.map((b) => b.name).join(", ")}.`,
       action: { label: "See selected work", href: "#work" },
       secondaryAction: { label: "Documented builds", href: "#builds" },
-      followUps: ["Tell me about Foodie", "Tell me about Spotify Clone", "What is the main stack?"],
+      followUps: ["Tell me about Foodie", "Tell me about CardioAssist", "What is the main stack?"],
     };
   }
 
-  if (/(stack|skill|react|javascript|technology|tech|python|sql|3d|three|gsap)/.test(q)) {
+  if (/(stack|skill|react|javascript|java|technology|tech|python|sql|bootstrap|html|css|3d|three|gsap)/.test(q)) {
     return {
-      text: "Aryan’s current focus is React, JavaScript, Responsive UI, Python and SQL—paired with clear hierarchy, Framer Motion, GSAP ScrollTrigger, and Three.js 3D effects.",
+      text: `Technical skills from Aryan’s résumé: ${technicalSkills.join(", ")}. Paired with Framer Motion, GSAP ScrollTrigger, and Three.js 3D effects in this portfolio.`,
       action: { label: "See approach", href: "#about" },
       followUps: ["What projects are featured?", "What certifications does Aryan have?", "What is his experience?"],
     };
@@ -132,17 +138,26 @@ function localReplyFor(message, email) {
 
   if (/(experience|highradius|intern|salesforce|work history|crm)/.test(q)) {
     return {
-      text: "Aryan worked as a Marketing Intern at HighRadius (Bhubaneswar) from October 2023 to February 2024—managing client records in Salesforce CRM and collaborating with sales, marketing, and customer success teams.",
+      text: `Aryan worked as a ${experience.role} at ${experience.company} (${experience.location}) from ${experience.period} — managing over 70% of client contact activities in Salesforce CRM and contributing to a 75%+ boost in customer engagement.`,
       action: { label: "See experience", href: "#experience" },
-      followUps: ["What certifications does Aryan have?", "Download résumé", "How can I get in touch?"],
+      followUps: ["What is his education?", "What certifications does Aryan have?", "Download résumé"],
     };
   }
 
-  if (/(cert|credential|oracle|cisco|award|education|qualification)/.test(q)) {
+  if (/(education|degree|college|kiit|btech|cgpa|school|cbse)/.test(q)) {
+    const primary = education[0];
     return {
-      text: `Selected credentials: ${credentials.join(" · ")}.`,
+      text: `${primary.degree} (${primary.score}) from ${primary.school}, ${primary.location} (${primary.period}). Also completed CBSE Science (PCM) at Gyan Bharti Residential Complex (71.6%, 2020) and CBSE at DAV Public School, Manpur Gaya (82.2%, 2018).`,
+      action: { label: "See education", href: "#experience" },
+      followUps: ["What certifications does Aryan have?", "What is his experience?", "Download résumé"],
+    };
+  }
+
+  if (/(cert|credential|oracle|forage|cisco|award|qualification|simulation)/.test(q)) {
+    return {
+      text: `Achievements & certifications: ${credentials.join(" · ")}.`,
       action: { label: "See credentials", href: "#experience" },
-      followUps: ["What is the main stack?", "Download résumé", "How can I get in touch?"],
+      followUps: ["What is his education?", "Download résumé", "How can I get in touch?"],
     };
   }
 

@@ -18,9 +18,11 @@ function createSeoPlugin(siteUrl) {
     name: "Aryan Raj",
     url: canonicalUrl,
     email: "mailto:aryanraj9011@gmail.com",
+    telephone: "+91-6287147496",
     jobTitle: "Frontend Developer",
+    alumniOf: "KIIT School of Computer Science",
     sameAs: ["https://github.com/AryanRaj261", "https://www.linkedin.com/in/aryan-raj-087a852aa/"],
-    knowsAbout: ["React", "JavaScript", "Responsive Web Design", "Frontend Development"],
+    knowsAbout: ["ReactJs", "Salesforce", "Java", "SQL", "Python", "HTML", "CSS", "Bootstrap", "Next.js", "TypeScript", "FastAPI", "Machine Learning"],
   });
 
   return {
